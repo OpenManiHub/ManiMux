@@ -16,6 +16,7 @@ from typing import TYPE_CHECKING, Any
 
 import yaml
 
+from manimux import inference_matrix
 from manimux.configuration import _merge as _merge
 from manimux.configuration import _merge_executor as _merge_executor
 from manimux.configuration import _resolve_camera_references as _resolve_camera_references
@@ -340,6 +341,10 @@ def build_parser() -> argparse.ArgumentParser:
     output.add_argument(
         "--summary", action="store_true", help="Print compact, read-only JSON for comparison"
     )
+    matrix = subparsers.add_parser(
+        "matrix", help="Generate inference comparison configs", description=inference_matrix.__doc__
+    )
+    inference_matrix.add_arguments(matrix)
     engine = subparsers.add_parser("engine", help="Check or serve a local model engine")
     engine.add_argument("--config", type=Path, required=True, help="Engine recipe")
     engine.add_argument("--local", type=Path, required=True, help="Station paths")
@@ -374,9 +379,12 @@ def main(argv: list[str] | None = None) -> int:
             )
         if args.experiment_id is not None and args.config_list is None:
             parser.error("--experiment-id requires --config-list")
-    if args.command == "inspect":
+    if args.command in {"inspect", "matrix"}:
         try:
-            _inspect(args)
+            if args.command == "matrix":
+                inference_matrix.run(args)
+            else:
+                _inspect(args)
         except (OSError, ValueError, yaml.YAMLError) as exc:
             parser.error(str(exc))
         return 0

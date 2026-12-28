@@ -57,7 +57,7 @@ to a scalar. Direct XPolicyLab launchers do not apply the wrapper options. See
 
 ## Selecting configurations
 
-Use `scripts/experiments/build_inference_matrix.py` from the repository root.
+Use `manimux matrix` from the repository root.
 It reads an existing task, retains its checkpoint, cameras, embodiment,
 action interval and executor, then generates selecting YAMLs validated through
 `manimux.cli.load_config`. It starts neither services nor robots. It refuses to
@@ -65,7 +65,7 @@ overwrite existing outputs. DP's measured-history strategy is preserved.
 OpenWAM's entire generated comparison disables compilation and DiT caching.
 
 ```bash
-PYTHONPATH=. envs/yam/.venv/bin/python scripts/experiments/build_inference_matrix.py \
+uv run manimux matrix \
   --base manimux/configs/experiments/example-yam-pi05/put_bottles/serial.yaml \
   --output-dir data/configs/pi05-inference \
   --execution-steps 16 --paint-delay-steps 4 --async-trigger progress \

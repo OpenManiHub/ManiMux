@@ -119,7 +119,7 @@ For models owned by XPolicyLab:
   conversion there. A `model.py` that merely forwards to a legacy ManiMux native server,
   or imports its model implementation from elsewhere in ManiMux, is not a migration.
 - Do not add model weights, network implementations, processors, training pipelines or
-  model-specific inference servers under ManiMux's `manimux/`, `scripts/` or `envs/`.
+  model-specific inference servers under ManiMux's `manimux/`, `tools/` or `envs/`.
   Lightweight launchers that load config and start the XPolicyLab server are allowed.
 - Use ManiMux's existing `xpolicylab_ws` worker for XPolicyLab models. Do not introduce
   another per-model HTTP/TCP protocol or native worker for a model already served by a

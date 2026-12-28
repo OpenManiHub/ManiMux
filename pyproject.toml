@@ -33,7 +33,7 @@ dependencies = [
 
 [project.optional-dependencies]
 # Read-only SDK. Executing sessions also require the firmware-specific Franky
-# build pinned in scripts/setup/franka-linux-cp312.txt; PyPI 1.1.3 lacks tracking.
+# build pinned in tools/setup/franka-linux-cp312.txt; PyPI 1.1.3 lacks tracking.
 franka = ["pylibfranka>=0.20.2,<0.22"]
 robotiq = ["pymodbus>=3.10,<4", "pyserial>=3.5"]
 realsense = ["pyrealsense2>=2.55"]
@@ -110,7 +110,7 @@ select = ["E", "F", "I", "UP", "B", "SIM"]
 exclude = ["manimux/runtime/chunktrust/_pi_ahs.py"]
 
 [tool.pyright]
-include = ["manimux", "tests", "scripts"]
+include = ["manimux", "tests", "tools"]
 extraPaths = [".", "third_party"]
 venvPath = "."
 venv = ".venv"

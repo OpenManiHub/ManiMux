@@ -384,7 +384,7 @@ freshness and fault propagation remain active. There is no promised physical
 acceleration/jerk bound from host checks. The selected Franky build must expose native
 JointReferenceHandle and JointImpedanceTrackingMotion before any executing connect.
 The Linux x86_64 / CPython 3.12 SDK profile is hash-pinned in
-`scripts/setup/franka-linux-cp312.txt`; the package extra installs the read-only SDK.
+`tools/setup/franka-linux-cp312.txt`; the package extra installs the read-only SDK.
 
 | Component | Read first | Selecting configuration | Focused check |
 | --- | --- | --- | --- |

@@ -7,7 +7,7 @@ robot:
     execute: false
 sensors:
   - &rgb
-    driver: scripts.validation.starvla_fixtures.sensor:build_sensor
+    driver: manimux.examples.synthetic_camera:build_sensor
     name: camera1
     width: 256
     height: 256

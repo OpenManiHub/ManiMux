@@ -45,7 +45,7 @@ envs/tianji/.venv/bin/manimux inspect --summary --config manimux/configs/experim
    digital twin (`--robogui` publishes to a running RoboGUI):
 
 ```bash
-envs/tianji/.venv/bin/python scripts/validation/tianji_dry_run.py --config manimux/configs/experiments/example-tianji-pi05/pack_plate/serial.yaml --local manimux/configs/local/station.yaml --seconds 10
+envs/tianji/.venv/bin/python tests/validation/tianji_dry_run.py --config manimux/configs/experiments/example-tianji-pi05/pack_plate/serial.yaml --local manimux/configs/local/station.yaml --seconds 10
 ```
 
 ## Run one method

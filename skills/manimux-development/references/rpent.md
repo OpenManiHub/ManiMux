@@ -309,10 +309,10 @@ move_delta using the public offline probe. It accepts only the demonstrably
 synthetic robot and no physical sensors:
 
 ```bash
-python -m scripts.validation.rpent_offline_probe \
+python -m tests.validation.rpent_offline_probe \
   --config manimux/configs/agents/rpent.yaml \
   --output data/acceptance/rpent-unified-<new-run>
-python -m scripts.validation.rpent_finish_probe \
+python -m tests.validation.rpent_finish_probe \
   --output data/acceptance/rpent-finish-<new-run>
 python -m pytest tests/unit/test_rpent_unified.py tests/unit/test_policy_dispatch.py \
   tests/unit/test_rpent_agent.py tests/unit/test_rpent_native.py \

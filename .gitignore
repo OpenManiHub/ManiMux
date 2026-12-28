@@ -50,9 +50,19 @@ logs/
 /3cam_tcp.ckpt
 *.ckpt
 # Regression tests and their launchers stay local; do not commit or force-add them.
-/tests/
-/scripts/validation/test_*.sh
 **/**/test*
+!/tests/
+/tests/*
+!/tests/__init__.py
+!/tests/validation/
+# Private calibration and checkpoint-specific diagnostics stay local.
+/tools/setup/yam_*.py
+/tools/setup/yam_*.html
+/tests/validation/molmoact2_*probe.py
+/tests/validation/*_audit.py
+/tests/validation/benchmark_*.py
+# Ignore legacy local scripts left by older branches.
+/scripts/
 
 # Private embodiment SDKs and robot assets stay on the local installation.
 /manimux/embodiments/**/sdk/
@@ -126,7 +136,7 @@ logs/
 /reference_files/
 
 # Private checkpoint recipes, station-specific presets and one-off analyses. Each has a
-# published counterpart: example-* studies, the stepless policy recipes and scripts/README.md.
+# published counterpart: example-* studies, the stepless policy recipes and tools/README.md.
 /manimux/configs/policy/pi05/yam/put-bottles/joint-step30000.yaml
 /manimux/configs/policy/pi05/yam/finetune-pick-red-ball-box-step1000.yaml
 /manimux/configs/policy/pi05/yam/base.yaml
@@ -137,29 +147,14 @@ logs/
 /manimux/configs/embodiment/robot/tianji_control_live.yaml
 /manimux/configs/embodiment/sensor/cameras/realsense_gemini_5_views.yaml
 /manimux/configs/tasks/stack_blocks_small.yaml
-/scripts/experiments/check_step_ratio.py
-/scripts/validation/pi05_pack_plate_chunk_speed.py
-/scripts/validation/compare_dp_chunk_overlap.py
-/scripts/validation/attribute_dp_overlap.py
-/scripts/validation/lingbot_vla2_yam_audit.py
-/scripts/validation/benchmark_parallel_ik.py
 /skills/manimux-experiments/references/dp-chunk-overlap.md
 # Station display overrides for `robogui.dashboard --config`; only example-* ships.
 /manimux/configs/robogui/*
 !/manimux/configs/robogui/README.md
 !/manimux/configs/robogui/example-*.yaml
 
-# Unused local scripts and private hosting metadata (files stay on disk).
-/scripts/media/orbbec_preview.py
-/scripts/validation/analyze_chunk_boundaries.py
-/scripts/validation/benchmark_step_chunk_ik.py
-/scripts/validation/pi05_yam_offline_infer.py
-/scripts/validation/run_policy_branch_regressions.sh
+# Private hosting metadata.
 /website/.openai/hosting.json
-
-# Station-only YAM diagnostics and calibration tools; keep local copies.
-/scripts/setup/yam_*.py
-/scripts/setup/yam_*.html
 
 # Local station bindings and private experiment recipes.
 /manimux/configs/local/*
@@ -176,9 +171,6 @@ logs/
 /manimux/configs/policy/**/latest*/
 /manimux/configs/policy/**/latest*.yaml
 /manimux/configs/policy/**/caps1010_3task_isaactex/
-/scripts/experiments/*
-!/scripts/experiments/build_inference_matrix.py
-/scripts/validation/molmoact2_*probe.py
 
 # Operator-owned checkpoint selections and dataset-derived statistics.
 /manimux/configs/policy/**/step[0-9]*.yaml

@@ -34,7 +34,7 @@ source/output hashes and conversion provenance.
 Install the optional `franka` (read-only SDK) and `robotiq` extras in the robot
 environment. Executing Linux x86_64 / CPython 3.12 sessions also install the
 firmware-specific, SHA-256-pinned SDK profile at
-`scripts/setup/franka-linux-cp312.txt`.
+`tools/setup/franka-linux-cp312.txt`.
 Select Franky/libfranka builds compatible with the controller firmware and exposing
 `JointReferenceHandle` / `JointImpedanceTrackingMotion`; a package version alone
 does not establish these capabilities. Executing connect checks them before I/O.

@@ -6,18 +6,9 @@ are illustrative, not live telemetry or a measured timing diagram.
 
 - `manimux-architecture.gif`: 1440 × 540, 120 frames, 9.6-second seamless loop.
 - `manimux-architecture.png`: static alternative linked from the project README.
-- Generator: [`render-readme-architecture.py`](../../scripts/media/render-readme-architecture.py).
 
-Render with Python, Pillow and NumPy from the repository root:
-
-```bash
-python scripts/media/render-readme-architecture.py --still
-python scripts/media/render-readme-architecture.py
-```
-
-The renderer rasterizes the textured 3D mesh with NumPy and Pillow on the CPU, retains only quantized frames, and never
-accesses browsers or robot hardware. On a busy workstation, use a single CPU
-and the existing resource-limited media launcher. The font is the bundled
+The [original rendering tools](https://github.com/OpenManiHub/ManiMux/tree/1f6f57a17b3080e2c99527998d235efb21372d95/scripts/media)
+are available in the project history. The font is the bundled
 [Manrope](../../website/assets/Manrope.ttf), under its
 [OFL license](../../website/assets/Manrope-OFL.txt).
 
@@ -35,10 +26,3 @@ NASA media usage terms apply to the model and derived imagery; they are not
 relicensed under the repository's MIT license. See
 [NASA's media usage guidelines](https://www.nasa.gov/nasa-brand-center/images-and-media/).
 Use here does not imply NASA endorsement.
-
-To reproduce the compact model, download the source URL in `earth-source.json`,
-then run:
-
-```bash
-python scripts/media/prepare-readme-earth.py /path/to/EarthClouds_1_12756.glb
-```

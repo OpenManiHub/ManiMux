@@ -147,7 +147,7 @@ def capture_source_provenance(repository_root: Path, *, policy_name: str | None 
     """
     roots = {
         "manimux": _repository_source(
-            repository_root, ["manimux", "scripts", "pyproject.toml", "uv.lock", ".gitmodules"]
+            repository_root, ["manimux", "tools", "pyproject.toml", "uv.lock", ".gitmodules"],
         ),
     }
     if policy_name is not None and re.fullmatch(r"[A-Za-z0-9_]+", policy_name):

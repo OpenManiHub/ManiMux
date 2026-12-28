@@ -12,14 +12,14 @@ Skip the first command if the YAM environment already exists.
 ```bash
 uv venv --python 3.12 envs/yam/.venv
 CC=gcc CXX=g++ CMAKE_BUILD_PARALLEL_LEVEL=2 uv pip install --python envs/yam/.venv/bin/python \
-  --build-constraints scripts/setup/yam-build-constraints.txt \
+  --build-constraints tools/setup/yam-build-constraints.txt \
   -e '.[replay,realsense,xpolicylab,video]' \
   'i2rt @ https://github.com/i2rt-robotics/i2rt/archive/5d47b358bafb30c65e397f2ece506550a0db4594.zip'
 uv pip check --python envs/yam/.venv/bin/python
 ```
 
 The SDK pins Ruckig 0.15.3. It builds from source and uses the old `cmake.targets`
-setting. Keep the [build constraint](../../../../scripts/setup/yam-build-constraints.txt)
+setting. Keep the [build constraint](../../../../tools/setup/yam-build-constraints.txt)
 when installing i2rt. It applies only to the build environment. Adjust `CC` and
 `CXX` if your compiler names differ.
 

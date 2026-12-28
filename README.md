@@ -220,7 +220,8 @@ ManiMux decouples model/agent serving from hardware control: frameworks own infe
 ![ManiMux architecture](assets/architecture/manimux-architecture.gif)
 
 - **Capability checks:** Startup `HELLO` handshakes verify supported `sampling_modes` (including [Train-Time RTC prefix repair](https://sii-liulab.github.io/manimux/guideline.html#train-time-rtc) and denoising traces) before connecting hardware.
-- **Pause & IK timing:** [AAC](https://sii-liulab.github.io/manimux/guideline.html#aac) requires `inline` decoding; AAC, AutoHorizon, ACT, and PAINT discard pending plans on Pause. Run `uv run python -m scripts.validation.retimed_rtc_probe` for an offline synthetic check of Retimed RTC, Sigmoid handoff, and Position Lead.
+- **Compare inference methods** with `uv run manimux matrix`. Run it with `--help` to see the available methods and options. See the [example](skills/manimux-inference/references/inference-matrix.md#selecting-configurations).
+- **Pause & IK timing:** [AAC](https://sii-liulab.github.io/manimux/guideline.html#aac) requires `inline` decoding; AAC, AutoHorizon, ACT, and PAINT discard pending plans on Pause. Run `uv run python -m tests.validation.retimed_rtc_probe` for an offline synthetic check of Retimed RTC, Sigmoid handoff, and Position Lead.
 - References: [Extension Protocols](skills/manimux-development/references/README.md) · [Static Diagram](assets/architecture/manimux-architecture.png) · [Algorithm Compositions](https://sii-liulab.github.io/manimux/guideline.html#optional-algorithm-composition).
 
 </details>

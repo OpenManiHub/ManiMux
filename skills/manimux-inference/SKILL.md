@@ -63,7 +63,7 @@ Check adaptive horizons separately. Explain the tradeoff relevant to this task.
 
 Use [scheduling semantics](references/inference.md) when changing timing. Async
 `progress` and `refill` interpret `chunk_policy_steps` differently. Generate supported
-comparisons with [build_inference_matrix.py](../../scripts/experiments/build_inference_matrix.py)
+comparisons with [`manimux matrix`](references/inference-matrix.md#selecting-configurations)
 from a verified base. Inspect the resulting recipe or list and flag unintended changes.
 
 For warmup, keep the selected sampler, adapter, IK, executor and timing. Distinguish
