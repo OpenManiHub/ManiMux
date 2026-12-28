@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[3]
 
 
 def verify_weights(models: Path, *, drafter: bool) -> None:
-    manifest = ROOT / "scripts/setup/ora-bf16.sha256"
+    manifest = ROOT / "tools/setup/ora-bf16.sha256"
     for line in manifest.read_text().splitlines():
         if not line or line.startswith("#"):
             continue
@@ -54,7 +54,7 @@ class OraServer(Engine, ABC):
         models = paths.get("ora_models", ora / ".cache/models")
         python = ora / "envs" / self.backend / ".venv/bin/python"
         if not python.is_file() or not os.access(python, os.X_OK):
-            raise ValueError(f"Missing {python}. Run scripts/setup/ora.sh {self.backend}")
+            raise ValueError(f"Missing {python}. Run tools/setup/ora.sh {self.backend}")
         gpu = "0" if check else os.environ.get("CUDA_VISIBLE_DEVICES", "0")
         if not gpu.isascii() or not gpu.isdecimal():
             raise ValueError("Select one GPU index with CUDA_VISIBLE_DEVICES")
@@ -63,11 +63,11 @@ class OraServer(Engine, ABC):
         cmd = self.command(ora, models, gpu, env)
         if not Path(cmd[0]).is_file() or not os.access(cmd[0], os.X_OK):
             raise ValueError(
-                f"Missing executable {cmd[0]}. Run scripts/setup/ora.sh {self.backend}"
+                f"Missing executable {cmd[0]}. Run tools/setup/ora.sh {self.backend}"
             )
         mode = "--offline-check" if check else "--check"
         result = subprocess.run(
-            [ROOT / "scripts/setup/ora.sh", mode, self.backend], env=env, check=False
+            [ROOT / "tools/setup/ora.sh", mode, self.backend], env=env, check=False
         )
         if result.returncode:
             return result.returncode

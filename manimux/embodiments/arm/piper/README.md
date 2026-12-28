@@ -23,7 +23,7 @@ required by the controller; the visual mapping is not a calibration procedure.
 
 See the [PiPER asset guide](../../../../skills/manimux-station-setup/references/piper.md) for offline preview,
 replay, supported model scope and reproducible asset preparation. Run
-`scripts/assets/prepare_piper.py --help` to regenerate this model and its meshes
+`skills/manimux-development/scripts/assets/prepare_piper.py --help` to regenerate this model and its meshes
 from the pinned official source. No SDK source or native libraries are bundled.
 
 `arm.py` owns offline model loading; `controller.py` owns communication and

@@ -48,7 +48,7 @@ videos and legacy local capture scripts remain under recordings/agent-demo-v*/.
 ## Website hook-first recut (2026-10-18)
 
 The original film above remains the source master. The homepage and its full-film
-player now use a reordered cut from `scripts/media/recut-product-hook.py`:
+player now use the following cut.
 
 | Output seconds | Source seconds | Scene |
 | --- | --- | --- |
@@ -66,7 +66,7 @@ without re-encoding its existing story/closing segments. Originals are preserved
 
 ## Continuous website hero (2026-10-18)
 
-The homepage now uses `scripts/media/render-hero-loop.py`: a single 720p30
+The homepage uses a single 720p30
 synthetic RoboGUI orbit with a 0.8-second seam dissolve (23.2 seconds total).
 Keep its headline persistent, separate from the full film’s wall/title sequence.
 Use supported-integration wording; do not imply universal policy/inference

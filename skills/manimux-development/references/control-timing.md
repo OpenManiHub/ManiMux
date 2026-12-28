@@ -42,7 +42,7 @@ cannot preserve the in-memory buffer.
 ## Read the result
 
 ```bash
-envs/yam/.venv/bin/python -m scripts.validation.analyze_control_timing \
+envs/yam/.venv/bin/python -m tools.diagnostics.analyze_control_timing \
   --episode /absolute/path/to/session-.../rollout-001
 ```
 

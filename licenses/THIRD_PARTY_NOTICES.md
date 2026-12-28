@@ -115,12 +115,6 @@ its exact version. Source and sampler licenses remain in that submodule.
 `deployment/model_server/tools/msgpack_numpy.py`. The upstream MIT notice is
 retained in `licenses/starvla-MIT.txt`.
 
-## PRM-as-a-Judge
-
-`third_party/PRM-as-a-Judge/` is a Git submodule tracking
-`YuyangLiu2003/PRM-as-a-Judge`. It remains separately versioned under the
-Apache License 2.0; see `third_party/PRM-as-a-Judge/LICENSE`.
-
 ## i2rt YAM model assets
 
 `manimux/embodiments/arm/yam/assets/i2rt/robot_models/` contains the YAM and linear_4310 model
@@ -128,6 +122,17 @@ geometry from `i2rt-robotics/i2rt` at commit
 `5d47b358bafb30c65e397f2ece506550a0db4594`. These assets are used only for
 robogui rendering and forward/inverse kinematics. The upstream project is under the MIT
 License; see `licenses/i2rt-MIT.txt`.
+
+The browser tutorial uses simplified, quantized meshes and joint transforms
+from the same YAM model in `website/assets/tutorial/yam.bin`. The published
+site includes the MIT notice in `website/assets/tutorial/NOTICES.txt`.
+
+## Inter subset for the RoboGUI tutorial
+
+`website/assets/tutorial/robo-inter.woff` is a Latin subset of the Inter font
+used by RoboGUI (Copyright 2020 The Inter Project Authors,
+https://github.com/rsms/inter). The SIL Open Font License 1.1 is included
+in `website/assets/tutorial/NOTICES.txt`.
 
 ## RoboTwin ALOHA-AgileX follower-arm assets
 

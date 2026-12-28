@@ -154,7 +154,7 @@ Station calibration and Home monitoring are private controller implementation
 details; they do not impose a six-joint CAN contract on the shared arm interface.
 The URDF FK/IK solver remains shared in `kinematics/`.
 
-The [asset preparation scripts](../../../scripts/assets/README.md) regenerate public
-models. The [SDK installation probe](../../../scripts/setup/README.md) performs
+The [asset preparation scripts](../../manimux-development/scripts/assets/README.md) regenerate public
+models. The [SDK installation probe](../../../tools/setup/README.md) performs
 reusable offline checks; local virtual-CAN and failure-injection tests remain
 in the ignored development test workspace.

@@ -69,7 +69,7 @@ git clone --filter=blob:none --no-checkout \
   https://github.com/agilexrobotics/piper_ros.git envs/aloha/sdk/piper_ros
 git -C envs/aloha/sdk/piper_ros sparse-checkout set src/piper_description
 git -C envs/aloha/sdk/piper_ros checkout ac41fcbcdda598f01b51cf6175ed9a24d0dacadc
-envs/aloha/.venv/bin/python scripts/assets/prepare_piper.py \
+envs/aloha/.venv/bin/python skills/manimux-development/scripts/assets/prepare_piper.py \
   --upstream envs/aloha/sdk/piper_ros
 ```
 

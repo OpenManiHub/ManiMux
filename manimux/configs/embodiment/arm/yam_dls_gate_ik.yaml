@@ -4,7 +4,7 @@
 # between, on the seed's smallest 6D Jacobian singular value.
 # The gate is station data, not a universal constant: [0.03, 0.06] comes from the
 # reference station's teleop demonstrations (80 arm trajectories, grasp_site).
-# Derive yours with scripts/setup/dls_gate_calibrate.py and override singularity_gate.
+# Derive yours with tools/setup/dls_gate_calibrate.py and override singularity_gate.
 max_joint_step_rad: 0.15
 max_position_error_m: 0.02
 max_rotation_error_rad: 0.17

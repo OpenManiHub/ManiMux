@@ -165,9 +165,9 @@ Reproduce offline checks without any devices:
 
 ```bash
 .venv/bin/python -m pytest tests/unit/test_tianji_diff_ik.py tests/unit/test_umi_dp_tianji.py
-.venv/bin/python scripts/validation/tianji_diff_ik_parity.py \
+.venv/bin/python tests/validation/tianji_diff_ik_parity.py \
   --reference /path/to/tianji-control --output /tmp/tianji-diff-parity.json
-.venv/bin/python scripts/validation/umi_dp_tianji_decode_probe.py \
+.venv/bin/python tests/validation/umi_dp_tianji_decode_probe.py \
   --ik-backend diff --output /tmp/umi-dp-diff-decode.json
 ```
 

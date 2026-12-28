@@ -9,12 +9,13 @@ From the repository root:
 
 ```bash
 node --check website/app.js
+for script in website/assets/tutorial/*.js; do node --input-type=module --check < "$script" || exit 1; done
 python3 website/build.py
 python3 -m http.server 18087 --bind 127.0.0.1 --directory website/dist
 ```
 
 Open http://127.0.0.1:18087/. Serve the generated `website/dist/` directory,
-which contains the homepage and guide. The build validates local links,
+which contains the homepage, tutorial and guide. The build validates local links,
 HTML IDs, guide anchors, and repository references, and removes stale build output.
 
 ## Optional real-robot project page
@@ -41,6 +42,7 @@ Keep the author list and report PDF in sync when updating the report.
 `main`, or on manual dispatch. The public routes are:
 
 - Homepage: https://sii-liulab.github.io/manimux/
+- Interactive tutorial: https://sii-liulab.github.io/manimux/tutorial.html
 - Guide: https://sii-liulab.github.io/manimux/guideline.html
 
 The repository-root `guideline.html` remains the canonical documentation source.
@@ -53,41 +55,48 @@ The earlier private Sites preview is a separate publication. GitHub Pages is the
 public deployment maintained by this workflow; no Sites credentials or identity
 are needed to build it.
 
+## RoboGUI tutorial
+
+Open `/tutorial.html` to choose a mode. The README links to
+[`?mode=demo`](https://sii-liulab.github.io/manimux/tutorial.html?mode=demo) for **Prepare Run** and
+[`?mode=experiment`](https://sii-liulab.github.io/manimux/tutorial.html?mode=experiment) for **Prepare Experiment**.
+Both stop at **Activate Warmup**. **Back to setup** restores the mode picker.
+Missing and unrecognized modes open the picker directly.
+
+The tutorial uses local assets, a
+scripted two-arm reach and simulated request times. It never contacts a runtime,
+a model or a robot. Scores and notes live in the current page until reload.
+
+- `assets/tutorial/tour.js` handles the guide, warmup and trial records.
+- `assets/tutorial/scene.js` renders the simplified YAM meshes in `yam.bin`
+  on a 2D canvas. The decoder documents the per-link format. See
+  [the asset notices](assets/tutorial/NOTICES.txt) for the mesh and font licenses.
+- To check the flow, try **Prepare Run** and **Prepare Experiment**. Activate
+  warmup, wait for simulated requests, start and finish each rollout. Only
+  an experiment opens scoring. Save the first score, then use **Edit last
+  evaluation** and change it. Progress should stay at 1/8.
+
 ## Media and interaction
 
-`assets/media.json` records source paths, hashes, trims, and provenance boundaries.
+The opening plays a complete Grid Shot match at 1×, with a separate crop for
+portrait screens. The HD encodes use the same 956 frames, with mild luma
+sharpening and a single resize from the tracked source crop. Desktop uses
+2400 × 1080 and portrait stacks two 1032 × 1080 crops. These are delivery
+sizes, not the camera's native detail. Data Saver and playback errors use
+the smaller original encodes. Scrolling keeps that player running in the middle of 24
+moving tiles. The surrounding clips share one decoder. Add
+`?wall=clean#gallery` for a wall without the wordmark. Reduced motion and
+Data Saver start the opening paused.
 
-- The hero is a single 23.2-second, 720p30 synthetic RoboGUI orbit with a 0.8-second
-  seam dissolve. It does not show physical execution or real model inference.
-- The full film is 92 seconds at 2560 × 1440 / 30 fps. It includes repeated
-  synthetic wall tiles and illustrative evaluation, and retains its earlier slogan.
-- The archived real-robot excerpt is 12 seconds at original speed. Its source
-  lacks a verified model/checkpoint/inference manifest.
-- Human score/save interactions are illustrative and stay in page memory until reload.
-- Integration selectors describe individual components, not compatible combinations.
+Breakfast preparation and the human vs. robot match play at original speed. The wall also includes
+teleoperation and different views of the same run. It does not measure policy
+success. RoboGUI uses an archived screen and an offline scoring example.
+The timing slider illustrates a scheduling rule. Hardware entries distinguish
+available drivers, experimental adapters and examples requiring an adapter.
 
-Only one video plays at a time. Hero playback pauses off-screen, on page hide,
-and while the full-film dialog is open. The dialog unloads on close. Reduced
-motion and Data Saver prevent initial autoplay. Deployment text types at 20 ms
-per character. Fonts are Manrope and JetBrains Mono with included OFL notices.
-
-New contributed footage must show the physical robot, model identity, and actual
-inference activity together, with traceable model-generated trajectories. Retain
-capture manifests, validate submitted media, and update provenance when replacing
-illustrative footage. Do not interpret animation or a connection badge as execution.
-
-## Recutting the opening
-
-Source: `scripts/media/recut-product-hook.py` (Python with Pillow, FFmpeg). Run under
-`skills/manimux-demo-video/scripts/throttle.py` with the same one-core,
-60% duty cycle, 1536 MiB / zero-swap systemd scope described by the video skill.
-The script encodes sequential segments, concatenates them, checks full decoding,
-and verifies 2560 × 1440, 30 fps, 2760 frames / 92 seconds. `--hook-only` reuses the
-existing story and closing segments when refining only the opening title.
-
-## Continuous hero background
-
-`scripts/media/render-hero-loop.py` produces the background and poster from the
-bundled 24-second RoboGUI clip. Run under the same video throttle/systemd limits.
-Only the wrap seam is dissolved; the orbit retains its original speed. The full
-film is unchanged by this hero update and still contains its earlier wording.
+- `assets/media/manifest.json` lists the edits and video hashes. The build checks
+  those hashes and the matching posters.
+- `assets/robots/NOTICES.txt` contains model credits and license notices.
+- Keep the author list and `ManiMux.pdf` in sync when updating the report.
+- The previous homepage media remain at their existing URLs under `assets/`.
+  The older `assets/media.json` describes those archived clips.

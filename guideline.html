@@ -217,8 +217,8 @@ kbd{font:11px/1.4 "SFMono-Regular",Consolas,monospace;padding:1px 5px;border:1px
       <div class="kicker">4-Step Workflow</div>
       <a href="#install"><span>01</span><div><strong>Preview Offline</strong><small>Launch RoboGUI and synthetic trials without hardware.</small></div><span>→</span></a>
       <a href="#configuration"><span>02</span><div><strong>Bind Your Station</strong><small>Map CAN/IP buses, camera serials, and checkpoint roots.</small></div><span>→</span></a>
-      <a href="#launch"><span>03</span><div><strong>Deploy &amp; Run</strong><small>Start camera, model, GUI, and runtime via <code>manimux up</code>.</small></div><span>→</span></a>
-      <a href="#experiments"><span>04</span><div><strong>Score &amp; Evaluate</strong><small>Track layouts, human rubrics, LeRobot exports, and PRM reports.</small></div><span>→</span></a>
+      <a href="#launch"><span>03</span><div><strong>Deploy &amp; Run</strong><small>Prepare separate Camera, Model, RoboGUI and Runtime commands.</small></div><span>→</span></a>
+      <a href="#experiments"><span>04</span><div><strong>Score &amp; Evaluate</strong><small>Track layouts, human rubrics, LeRobot exports, and trajectory reports.</small></div><span>→</span></a>
     </div>
   </div>
   <h3 id="workflow">Execution Pipeline</h3>
@@ -233,23 +233,23 @@ kbd{font:11px/1.4 "SFMono-Regular",Consolas,monospace;padding:1px 5px;border:1px
   <h2 id="install">Install &amp; CLI</h2>
   <p class="page-lead">Requires Linux, Python 3.11 or 3.12, and <code>uv</code>. Run all commands from the repository root.</p>
 
-  <pre><code class="language-bash">uv sync --dev
-uv run manimux-robogui --robot yam --demo --host 127.0.0.1 --port 8086</code></pre>
+  <pre><code class="language-bash">uv sync --locked --no-dev
+uv run --locked --no-dev manimux-robogui --robot yam --demo --host 127.0.0.1 --port 8086</code></pre>
   <p>Open <code>http://127.0.0.1:8086</code>. Try <code>--robot franka_fr3_robotiq</code>, <code>piper</code>, <code>aloha</code>, or <code>--list-robots</code>.</p>
 
   <h3 id="offline-trial-loop">Run a Full Trial Loop Offline</h3>
   <p>Pair RoboGUI with the real runtime using a synthetic robot and policy (<a href="manimux/configs/experiments/example-synthetic/README.md">example-synthetic</a>) to test Prepare, Start, Pause, Finish, rubric scoring, and Zarr recording without hardware (stop <code>--demo</code> first):</p>
   <pre><code class="language-bash"># Terminal 1
-uv run manimux-robogui --robot yam --host 127.0.0.1 --port 8086
+uv run --locked --no-dev manimux-robogui --robot yam --host 127.0.0.1 --port 8086
 # Terminal 2
-uv run manimux run --config-list manimux/configs/lists/example-synthetic.yaml</code></pre>
+uv run --locked --no-dev manimux run --config-list manimux/configs/lists/example-synthetic.yaml</code></pre>
 
   <h3 id="cli-reference">CLI Reference</h3>
   <table>
     <thead><tr><th>Command</th><th>Purpose</th></tr></thead>
     <tbody>
-      <tr><td><code>manimux inspect --config X</code> / <code>--config-list L</code></td><td>Resolve and print effective YAML configuration (read-only; opens no devices).</td></tr>
-      <tr><td><code>manimux doctor --config X</code></td><td>Preflight check of Python environments, ports, credentials, and artifact paths.</td></tr>
+      <tr><td><code>manimux inspect --config X</code> / <code>--config-list L</code></td><td>Resolve settings offline. Add <code>--summary</code> for a <a href="#inspect-summary">compact comparison</a>. Only <code>--index</code> writes a recording index.</td></tr>
+      <tr><td><code>manimux doctor --config X</code></td><td>Preview the managed launch checks for a supported single recipe. Manual launches and experiment lists do not require this check.</td></tr>
       <tr><td><code>manimux up --config X</code></td><td>Start camera, model, RoboGUI, and runtime in <code>tmux</code>; <code>Ctrl-C</code> stops runtime first.</td></tr>
       <tr><td><code>manimux up --demo --robot yam</code></td><td>Managed synthetic RoboGUI preview without hardware.</td></tr>
       <tr><td><code>manimux status</code> / <code>manimux attach --service runtime</code></td><td>Inspect managed service health or attach to a service terminal (detach: <kbd>Ctrl-B</kbd> <kbd>D</kbd>).</td></tr>
@@ -262,6 +262,9 @@ uv run manimux run --config-list manimux/configs/lists/example-synthetic.yaml</c
   </table>
 
   <h3>Environment Layout</h3>
+  <p>A fresh clone has no private station, vendor SDKs or checkpoints. Follow the <a href="skills/manimux-station-setup/references/environments.md#before-handoff">environment checks</a>.
+  Initialize only the framework you use, e.g. <code>git submodule update --init -- third_party/XPolicyLab</code> for Pi05.
+  For camera MP4s, test OpenCV in the runtime environment. Omit the <code>video</code> extra if that environment already has a working OpenCV build.</p>
   <table>
     <thead><tr><th>Environment</th><th>Scope</th></tr></thead>
     <tbody>
@@ -270,7 +273,7 @@ uv run manimux run --config-list manimux/configs/lists/example-synthetic.yaml</c
       <tr><td>Model <code>.venv/</code></td><td>Isolated JAX / PyTorch / vLLM / SGLang dependencies and model weights.</td></tr>
     </tbody>
   </table>
-  <div class="callout wood"><strong>Never run root <code>uv sync</code> against a hardware or model environment.</strong> Install ManiMux into an existing robot environment with <code>uv pip install --python envs/yam/.venv/bin/python -e '.[replay,realsense,xpolicylab]'</code>.</div>
+  <div class="callout wood"><strong>Never run root <code>uv sync</code> against a hardware or model environment.</strong> Install ManiMux into an existing robot environment with <code>uv pip install --python envs/yam/.venv/bin/python -e '.[replay,realsense,xpolicylab,video]'</code>.</div>
 </section>
 
 <!-- ====================================================================== -->
@@ -293,9 +296,17 @@ uv run manimux run --config-list manimux/configs/lists/example-synthetic.yaml</c
     </tbody>
   </table>
 
-  <p>Validate any resolved configuration offline without touching hardware:</p>
-  <pre><code class="language-bash">uv run manimux inspect --config-list manimux/configs/lists/example-yam-pi05.yaml \
-  --local manimux/configs/local/station.yaml</code></pre>
+  <h3 id="inspect-summary">Compare resolved settings offline</h3>
+  <pre><code class="language-bash">uv run manimux inspect --summary --config-list manimux/configs/lists/example-yam-pi05.yaml \
+  --local manimux/configs/local/yam_example.yaml</code></pre>
+  <p>The example uses placeholder bindings. Inspection validates the configuration without opening devices or loading weights. It checks the scheduling constraints for RPent and Fast-RUA. It cannot verify live backend capabilities, calibration or motion.</p>
+  <ul>
+    <li><code>--config</code> returns one JSON object. <code>--config-list</code> returns one row per entry in a JSON array. <code>selected</code> marks the initial choice, which <code>--experiment-id</code> can change.</li>
+    <li><code>nominal_budget_s</code> divides the step limit by the control rate. In this example 6,000 ticks give Serial 200 s at 30 Hz and RTC 60 s at 100 Hz. Actual elapsed time can differ. Zero steps disable the limit and yield <code>null</code>.</li>
+    <li>Check <code>video_fps</code> for recorder dependencies. For lists with <code>require_reference</code> enabled, save a Top reference for each layout before <strong>Prepare Experiment</strong>.</li>
+    <li><code>planned_trials</code> counts declared layouts times repeats per entry, including completed trials. It is <code>null</code> for an open plan. Use recorded scores for remaining work.</li>
+    <li>Omit <code>--summary</code> for the usual detailed output. Use <code>--index</code> separately only to rebuild a list's recording inventory.</li>
+  </ul>
   <p>YAML edits are read at startup; finish active trials and restart affected services after editing files. See <a href="skills/manimux-station-setup/references/station.md">Station Setup Reference</a> for full binding rules.</p>
 
   <h3 id="command-limits">Command Limits &amp; Receive-Only Validation</h3>
@@ -311,18 +322,36 @@ uv run manimux run --config-list manimux/configs/lists/example-synthetic.yaml</c
 <!-- ====================================================================== -->
 <section aria-labelledby="launch" class="guide-page" data-page-id="launch" data-title="Launch &amp; Lifecycle" hidden="">
   <h2 id="launch">Launch &amp; Lifecycle</h2>
-  <p class="page-lead">Start all four station services with <code>manimux up</code> for single-config runs, or launch each service in its own terminal for multi-entry <code>--config-list</code> studies.</p>
+  <p class="page-lead">Launch the required services manually for a single recipe or a study. Managed startup is optional for supported single XPolicyLab and hosted API configurations.</p>
+
+  <h3>Manual 4-Terminal Launch</h3>
+  <p>By default the agent prepares the commands and the operator starts each terminal. For a disconnected check, add <code>--check</code> to the applicable camera and local policy commands below in their respective environments. Hosted APIs need no local policy terminal. Follow the model runbook for custom engines.</p>
+  <p>Pass the same <code>--config-list</code> (or <code>--config</code>) and <code>--local</code> station file across camera, policy, and runtime terminals. Stop <strong>Runtime first</strong> when shutting down.</p>
+
+  <h4 id="1-camera-service">1 · Camera Service</h4>
+  <pre><code class="language-bash">envs/yam/.venv/bin/python -m manimux.servers.camera.server --config-list manimux/configs/lists/example-yam-pi05.yaml</code></pre>
+
+  <h4 id="3-pi05-model-service">2 · Model Service</h4>
+  <pre><code class="language-bash">third_party/XPolicyLab/policy/Pi_05/openpi/.venv/bin/python -m manimux.servers.policy --config-list manimux/configs/lists/example-yam-pi05.yaml</code></pre>
+
+  <h4 id="2-robogui">3 · RoboGUI</h4>
+  <p><a href="https://sii-liulab.github.io/manimux/tutorial.html">Try the interactive RoboGUI tutorial</a> in your browser before launching any services. Practice an unscored demo with <a href="https://sii-liulab.github.io/manimux/tutorial.html?mode=demo">Prepare Run</a> or score and revise a trial with <a href="https://sii-liulab.github.io/manimux/tutorial.html?mode=experiment">Prepare Experiment</a>. The tutorial simulates motion and timing.</p>
+  <pre><code class="language-bash">envs/yam/.venv/bin/python -m manimux.robogui.dashboard --robot yam --host 127.0.0.1 --port 8086</code></pre>
+
+  <h4 id="4-runtime">4 · Runtime</h4>
+  <pre><code class="language-bash">envs/yam/.venv/bin/python -m manimux run --config-list manimux/configs/lists/example-yam-pi05.yaml</code></pre>
+  <p>In RoboGUI, run <strong>Prepare → adjust scene layout → Activate Warmup (if enabled) → Start rollout → Finish &amp; Home</strong>.</p>
 
   <h3 id="managed-deployment">One-Command Managed Launch (<code>manimux up</code>)</h3>
   <p><code>manimux up</code> orchestrates <strong>camera server</strong>, <strong>model server</strong>, <strong>RoboGUI</strong>, and <strong>runtime</strong> on Linux + <code>tmux</code> for a single <code>--config</code>:</p>
-  <pre><code class="language-bash"># 1. Read-only preflight check
+  <pre><code class="language-bash"># Optional preview. A fresh up runs these checks automatically.
 uv run manimux doctor \
   --config manimux/configs/experiments/example-yam-pi05/put_bottles/serial.yaml \
   --local manimux/configs/local/station.yaml \
   --runtime-python envs/yam/.venv/bin/python \
   --policy-python third_party/XPolicyLab/policy/Pi_05/openpi/.venv/bin/python
 
-# 2. Launch services &amp; open RoboGUI (holds terminal; Ctrl-C stops runtime first)
+# Launch services and open RoboGUI. Ctrl-C stops runtime first.
 uv run manimux up \
   --config manimux/configs/experiments/example-yam-pi05/put_bottles/serial.yaml \
   --local manimux/configs/local/station.yaml \
@@ -344,26 +373,8 @@ uv run manimux up \
     </tbody>
   </table>
 
-  <h3>Manual 4-Terminal Launch (Studies &amp; Custom Servers)</h3>
-  <p>Pass the same <code>--config-list</code> (or <code>--config</code>) and <code>--local</code> station file across camera, policy, and runtime terminals. Stop <strong>Runtime first</strong> when shutting down.</p>
-
-  <h4 id="1-camera-service">1 · Camera Service</h4>
-  <pre><code class="language-bash">envs/yam/.venv/bin/python -m manimux.servers.camera.server --config-list manimux/configs/lists/example-yam-pi05.yaml</code></pre>
-
-  <h4 id="2-robogui">2 · RoboGUI</h4>
-  <pre><code class="language-bash">envs/yam/.venv/bin/python -m manimux.robogui.dashboard --robot yam --host 127.0.0.1 --port 8086</code></pre>
-
-  <h4 id="3-pi05-model-service">3 · Model Service</h4>
-  <pre><code class="language-bash">third_party/XPolicyLab/policy/Pi_05/openpi/.venv/bin/python -m manimux.servers.policy \
-  --config-list manimux/configs/lists/example-yam-pi05.yaml</code></pre>
-
-  <h4 id="4-runtime">4 · Runtime</h4>
-  <pre><code class="language-bash">envs/yam/.venv/bin/python -m manimux run --config-list manimux/configs/lists/example-yam-pi05.yaml</code></pre>
-  <p>In RoboGUI, run <strong>Prepare → adjust scene layout → Activate Warmup (if enabled) → Start rollout → Finish &amp; Home</strong>.</p>
-
-  <h3 id="deployment-demo-video">Rehearse &amp; Record Demo Footage</h3>
-  <pre><code class="language-bash">uv run manimux up --demo --robot yam --gui-port 18086 --deployment-dir .local/demo --open
-scripts/media/record-robogui.sh --duration 30   # X11 window capture</code></pre>
+  <h3 id="deployment-demo-video">Rehearse a Demo</h3>
+  <pre><code class="language-bash">uv run manimux up --demo --robot yam --gui-port 18086 --deployment-dir .local/demo --open</code></pre>
 </section>
 
 <!-- ====================================================================== -->
@@ -389,7 +400,7 @@ scripts/media/record-robogui.sh --duration 30   # X11 window capture</code></pre
   </table>
 
   <p>Generate loader-validated comparison configs across methods from one working base config:</p>
-  <pre><code class="language-bash">PYTHONPATH=. envs/yam/.venv/bin/python scripts/experiments/build_inference_matrix.py \
+  <pre><code class="language-bash">uv run manimux matrix \
   --base manimux/configs/experiments/example-yam-pi05/put_bottles/rtc.yaml \
   --output-dir data/configs/pi05-comparison \
   --execution-steps 16 --paint-delay-steps 4 --async-trigger progress \
@@ -399,7 +410,7 @@ scripts/media/record-robogui.sh --duration 30   # X11 window capture</code></pre
   <table>
     <thead><tr><th>Model / Framework</th><th>Serving Engine &amp; Runbook</th></tr></thead>
     <tbody>
-      <tr><td><a href="skills/manimux-inference/references/deployment/ora-yam.md"><strong>Ora (9B ROMA)</strong></a></td><td>Standalone <strong>SGLang</strong> / <strong>TensorRT-LLM</strong> host (1M context, BF16/FP8/NVFP4, DFlash2 speculative decoding); install via <code>scripts/setup/ora.sh sglang</code>.</td></tr>
+      <tr><td><a href="skills/manimux-inference/references/deployment/ora-yam.md"><strong>Ora (9B ROMA)</strong></a></td><td>Standalone <strong>SGLang</strong> / <strong>TensorRT-LLM</strong> host (1M context, BF16/FP8/NVFP4, DFlash2 speculative decoding); install via <code>tools/setup/ora.sh sglang</code>.</td></tr>
       <tr><td><a href="skills/manimux-inference/references/deployment/xpolicylab.md"><strong>XPolicyLab</strong></a></td><td>Isolated per-model venvs over MessagePack/WS: <a href="skills/manimux-inference/references/deployment/pi05-yam.md">Pi05</a>, <a href="skills/manimux-inference/references/deployment/molmoact2-yam.md">MolmoAct2</a>, <a href="skills/manimux-inference/references/deployment/internw0-yam.md">InternW0-Delta</a>, <a href="skills/manimux-inference/references/deployment/openwam-yam.md">OpenWAM</a>, <a href="skills/manimux-inference/references/deployment/xiaomi-xr1-yam.md">Xiaomi XR-1</a>, <a href="skills/manimux-inference/references/deployment/lingbot-vla2-yam.md">LingBot-VLA2</a>, <a href="skills/manimux-inference/references/deployment/gr00t-yam.md">GR00T N1.7</a>, <a href="skills/manimux-inference/references/deployment/abc-dit-yam.md">ABC-DiT</a>, <a href="skills/manimux-inference/references/deployment/dp-yam.md">DP</a>, <a href="skills/manimux-inference/references/deployment/umi-dp-tianji-taccap.md">UMI-DP</a>, <a href="skills/manimux-inference/references/deployment/sapolicy-yam.md">SAPolicy</a>.</td></tr>
       <tr><td><a href="skills/manimux-inference/references/deployment/starvla-offline.md"><strong>StarVLA</strong></a></td><td><code>policy.worker: starvla_ws</code> — native MessagePack/WS server for <code>QwenFast</code> (FAST), <code>QwenOFT</code>, <code>QwenGR00T</code>, and <code>QwenPI</code>.</td></tr>
     </tbody>
@@ -417,17 +428,17 @@ scripts/media/record-robogui.sh --duration 30   # X11 window capture</code></pre
       <tr>
         <td><strong>Dream-1</strong><br><code>dream_api</code></td>
         <td><code>DREAM_API_KEY</code><br><code>pip install -e '.[dream]'</code></td>
-        <td>3 RGB views → 48-row bimanual YAM joint chunks at 30 Hz (<a href="manimux/configs/experiments/example-yam-dream1/README.md">example-yam-dream1</a>).<br>Probe: <code>python -m scripts.validation.dream_api_probe --config …</code></td>
+        <td>3 RGB views → 48-row bimanual YAM joint chunks at 30 Hz (<a href="manimux/configs/experiments/example-yam-dream1/README.md">example-yam-dream1</a>).<br>Probe: <code>python -m tests.validation.dream_api_probe --config …</code></td>
       </tr>
       <tr>
         <td><strong id="poke-api">Poke-Aurora</strong><br><code>poke_api</code></td>
         <td><code>PLATFORM_API_KEY</code><br>Stdlib HTTPS</td>
-        <td>OpenAI-compatible <code>/chat/completions</code> → 40-row calibrated flange poses at 30 Hz (<code>example-yam-poke/serial.yaml</code>; configure <code>model_from_base</code>, <code>flange_from_tcp</code>, <code>flange_from_model_tool</code>).<br>Probe: <code>python -m scripts.validation.poke_api_probe --config …</code></td>
+        <td>OpenAI-compatible <code>/chat/completions</code> → 40-row calibrated flange poses at 30 Hz (<code>example-yam-poke/serial.yaml</code>; configure <code>model_from_base</code>, <code>flange_from_tcp</code>, <code>flange_from_model_tool</code>).<br>Probe: <code>python -m tests.validation.poke_api_probe --config …</code></td>
       </tr>
       <tr>
         <td><strong id="wall-api">WALL-OSS / WALL-X</strong><br><code>wall_api</code></td>
         <td><code>WALLX_API_KEY</code><br><code>pip install -e '.[wall]'</code></td>
-        <td>Authenticated binary MessagePack over <code>wss://</code> → 32-row YAM flange poses at 33.7 ms/row (<a href="skills/manimux-inference/references/deployment/wall-yam.md">WALL YAM runbook</a>; requires verified per-arm <code>model_frames</code>).<br>Probe: <code>python -m scripts.validation.wall_api_probe --config …</code></td>
+        <td>Authenticated binary MessagePack over <code>wss://</code> → 32-row YAM flange poses at 33.7 ms/row (<a href="skills/manimux-inference/references/deployment/wall-yam.md">WALL YAM runbook</a>; requires verified per-arm <code>model_frames</code>).<br>Probe: <code>python -m tests.validation.wall_api_probe --config …</code></td>
       </tr>
     </tbody>
   </table>
@@ -438,12 +449,12 @@ scripts/media/record-robogui.sh --duration 30   # X11 window capture</code></pre
 <!-- ====================================================================== -->
 <section aria-labelledby="stations" class="guide-page" data-page-id="stations" data-title="Robot Stations" hidden="">
   <h2 id="stations">Robot Stations</h2>
-  <p class="page-lead">Supported single-arm and bimanual embodiments. All public templates ship with <code>execute: false</code> until station calibration and read-only checks pass.</p>
+  <p class="page-lead">Supported single-arm and bimanual embodiments. Check the resolved <code>execute</code> and <code>move_to_start_on_connect</code> flags. Some examples enable motion. Verify bindings and calibration before connecting.</p>
 
   <h3 id="franka-deployment">Franka FR3 + Robotiq</h3>
   <p>Uses Franky real-time joint-impedance tracking (<code>franka_fr3_robotiq</code>) or feedback-only <code>pylibfranka</code> when <code>execute: false</code>. Copy <a href="manimux/configs/local/franka_example.yaml">franka_example.yaml</a> to your private station file and bind robot IP, Robotiq serial port, and policy endpoint (<a href="manimux/embodiments/arm/franka/README.md">Franka contract</a> · <a href="manimux/embodiments/end_effector/robotiq/README.md">Robotiq contract</a>).</p>
   <pre><code class="language-bash"># Tested Linux x86_64 / CPython 3.12 pinned SDK wheel:
-pip install -e '.[franka,robotiq,xpolicylab]' -r scripts/setup/franka-linux-cp312.txt
+pip install -e '.[franka,robotiq,xpolicylab]' -r tools/setup/franka-linux-cp312.txt
 python -m manimux run --config manimux/configs/experiments/example-franka/_base_.yaml --local &lt;franka-station.yaml&gt;</code></pre>
   <ul>
     <li>Keep a single FCI owner at a time; opening a second SDK session disconnects active control.</li>
@@ -456,9 +467,9 @@ python -m manimux run --config manimux/configs/experiments/example-franka/_base_
   <h3 id="flexiv-launch">Flexiv Rizon 4s &amp; OmniGripper (Dual-Arm)</h3>
   <p>Supports dual 7-DoF Flexiv Rizon 4s arms over RDK (50–100 Hz NRT joint position or joint impedance) paired with USB2CAN <strong id="flexiv-omnigripper">OmniGrippers</strong> (<code>flexiv_omnigripper</code> preset, 8-D per arm: 7 joints + normalized opening). Copy <code>manimux/configs/local/flexiv_omnigripper_example.yaml</code> to bind arm serials and CAN ports (<a href="manimux/embodiments/robot/flexiv/README.md">Flexiv assembly guide</a>).</p>
   <pre><code class="language-bash"># Offline &amp; read-only hardware checks:
-python scripts/validation/flexiv_offline.py --config manimux/configs/experiments/example-flexiv/flexiv_joint.yaml
-python scripts/validation/flexiv_readonly_probe.py --config manimux/configs/experiments/example-flexiv/flexiv_joint.yaml --local &lt;station.yaml&gt; --seconds 5
-python scripts/validation/omnigripper_readonly.py --config manimux/configs/experiments/example-flexiv/flexiv_omnigripper_readonly.yaml --local &lt;station.yaml&gt;</code></pre>
+python tests/validation/flexiv_offline.py --config manimux/configs/experiments/example-flexiv/flexiv_joint.yaml
+python tests/validation/flexiv_readonly_probe.py --config manimux/configs/experiments/example-flexiv/flexiv_joint.yaml --local &lt;station.yaml&gt; --seconds 5
+python tests/validation/omnigripper_readonly.py --config manimux/configs/experiments/example-flexiv/flexiv_omnigripper_readonly.yaml --local &lt;station.yaml&gt;</code></pre>
 
   <h4 id="pi05-flexiv">Pi05 on Flexiv + OmniGripper</h4>
   <ul>
@@ -468,8 +479,8 @@ python scripts/validation/omnigripper_readonly.py --config manimux/configs/exper
 
   <h3 id="realman-rm65-example">RealMan RM65-6FB (6-DoF Arm Example)</h3>
   <p>Provides 6-joint state reading and single point-to-point joint target dispatch (<a href="manimux/embodiments/arm/realman/README.md">RealMan README</a>):</p>
-  <pre><code class="language-bash">uv run python -m scripts.validation.realman_rm65_probe
-uv run python -m scripts.validation.realman_rm65_probe --local manimux/configs/local/station.yaml --read-state</code></pre>
+  <pre><code class="language-bash">uv run python -m tests.validation.realman_rm65_probe
+uv run python -m tests.validation.realman_rm65_probe --local manimux/configs/local/station.yaml --read-state</code></pre>
 </section>
 
 <!-- ====================================================================== -->
@@ -510,7 +521,7 @@ third_party/RPent/.venv/bin/manimux-rpent run --config manimux/configs/agents/rp
   </table>
 
   <h3 id="rpent-validation">Offline Verification</h3>
-  <pre><code class="language-bash">python -m scripts.validation.rpent_offline_probe --config manimux/configs/agents/rpent.yaml --output data/acceptance/rpent-check</code></pre>
+  <pre><code class="language-bash">python -m tests.validation.rpent_offline_probe --config manimux/configs/agents/rpent.yaml --output data/acceptance/rpent-check</code></pre>
 </section>
 
 <!-- ====================================================================== -->
@@ -608,7 +619,7 @@ third_party/RPent/.venv/bin/manimux-rpent run --config manimux/configs/agents/rp
     <li><strong id="position-lead">Joint Position Lead (<code>executor/position_lead.yaml</code>):</strong> Optional filtered velocity feedforward (<code>lead_ms</code>, <code>velocity_filter_tau_ms</code>, <code>max_offset_deg</code>) compensating repeatable controller tracking lag on complete joint chunks.</li>
   </ul>
   <pre><code class="language-bash"># Hardware-free synthetic verification of Retimed RTC, Sigmoid handoff &amp; Position Lead:
-python -m scripts.validation.retimed_rtc_probe</code></pre>
+uv run python -m tests.validation.retimed_rtc_probe</code></pre>
 
   <h3 id="step-ik">Chunk IK vs Step IK</h3>
   <table>
@@ -757,7 +768,7 @@ policy_server:
   action_start_mode: first_step_when_ready</code></pre>
   <ul>
     <li>Requires a backend advertising <code>return_denoise_trace: true</code> (enabled in <code>example-yam-pi05/put_bottles/chunktrust_ahs.yaml</code> and MolmoAct2 H30 trace recipes), <code>Direct</code> execution, and <code>inline</code> joint decoding.</li>
-    <li><code>chunktrust_ahs_rtc</code> enforces the combined RTC + raw-trace capability gate at startup. Offline probes: <code>scripts/validation/chunktrust_{backend,edge,wire}_probe.py</code>.</li>
+    <li><code>chunktrust_ahs_rtc</code> enforces the combined RTC + raw-trace capability gate at startup. Offline probes: <code>tests/validation/chunktrust_{backend,edge,wire}_probe.py</code>.</li>
   </ul>
 </section>
 
@@ -927,7 +938,6 @@ python -m manimux.recording.export_lerobot &lt;rollout-dir&gt; &lt;new-dataset-d
       <tr><td>Task success &amp; partial score</td><td><code>evaluation/human-label.json</code> verified against <code>meta.json: evaluation</code>.</td></tr>
       <tr><td>Completion time</td><td><code>human-label.json: completion_time.seconds</code> (never <code>result.wall_time_s</code>).</td></tr>
       <tr><td>Trajectory smoothness &amp; seams</td><td><code>data.zarr/ticks/scheduled</code>, <code>plans/*/committed</code>, and <code>events.jsonl</code>.</td></tr>
-      <tr><td>PRM-as-a-Judge</td><td><code>videos/*.mp4</code> + <code>videos/index.json</code> + task prompt via offline vLLM judge.</td></tr>
     </tbody>
   </table>
 
@@ -973,7 +983,6 @@ groups:
       <tr><td><strong>Completion Time</strong></td><td>Annotated Start → success duration over successful trials only.</td></tr>
       <tr><td><strong id="report-handoff-definition">Handoff Jump (mm) &amp; Overlap</strong></td><td>FK Euclidean EE jump <code>1000 &times; ||XYZ_new - XYZ_old||</code> at executed <code>plan_id</code> switches (separating continuous switches from end-hold restarts) + 10/20/30-step future trajectory similarity.</td></tr>
       <tr><td><strong id="report-smoothness-profile">NLDLJ ↓ / NSPARC ↓</strong></td><td>Log dimensionless jerk and spectral arc length over scheduled EE references (configure optional <code>smoothness:</code> FK profile in <code>task.yaml</code>).</td></tr>
-      <tr><td><strong>PRM</strong></td><td>Optional vLLM <a href="skills/manimux-experiments/references/prm.md">PRM-as-a-Judge</a> score (never substitutes missing human labels).</td></tr>
     </tbody>
   </table>
   <p>See <a href="skills/manimux-experiments/references/evaluation-reports.md">Evaluation Report Reference</a> and <a href="skills/manimux-experiments/references/chunk-speed.md">Chunk Speed Diagnostics</a>.</p>
@@ -984,14 +993,14 @@ groups:
 <!-- ====================================================================== -->
 <section aria-labelledby="agent-references" class="guide-page" data-page-id="agent-references" data-title="Coding-Agent Skills" hidden="">
   <h2 id="agent-references">Work With Coding Agents</h2>
-  <p class="page-lead">ManiMux includes domain skills under <code>skills/</code> (auto-loaded by Claude Code and Codex) that enforce hardware-safety boundaries and configuration contracts.</p>
+  <p class="page-lead">Describe the task to your coding agent. For a repeat-count change, it edits the list and checks the plan. For a real deployment, it prepares the environments and returns separate Camera, Model, RoboGUI and Runtime commands. Starting services requires an explicit request. The operator controls the robot.</p>
   <table>
     <thead><tr><th>Task</th><th>Skill Entry Point</th></tr></thead>
     <tbody>
       <tr><td>Bind local robot buses, cameras, SDKs &amp; paths</td><td><a href="skills/manimux-station-setup/SKILL.md"><code>manimux-station-setup</code></a></td></tr>
       <tr><td>Validate, launch station services, or run offline demos</td><td><a href="skills/manimux-deploy/SKILL.md"><code>manimux-deploy</code></a></td></tr>
       <tr><td>Select/audit inference algorithms &amp; per-model runbooks</td><td><a href="skills/manimux-inference/SKILL.md"><code>manimux-inference</code></a></td></tr>
-      <tr><td>Design comparison studies, rubrics, trials &amp; PRM reports</td><td><a href="skills/manimux-experiments/SKILL.md"><code>manimux-experiments</code></a></td></tr>
+      <tr><td>Design comparison studies, rubrics, trials &amp; trajectory reports</td><td><a href="skills/manimux-experiments/SKILL.md"><code>manimux-experiments</code></a></td></tr>
       <tr><td>Implement new embodiments, policy clients, adapters &amp; strategies</td><td><a href="skills/manimux-development/SKILL.md"><code>manimux-development</code></a></td></tr>
     </tbody>
   </table>

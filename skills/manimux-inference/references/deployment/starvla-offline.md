@@ -139,7 +139,7 @@ metadata, sessions and sampler requests.
 After the server reports that it is listening, run in the **ManiMux environment**:
 
 ```bash
-python -m scripts.validation.starvla_offline_probe \
+python -m tests.validation.starvla_offline_probe \
   --experiment manimux/configs/experiments/{starvla-study}/arx_pi_v3_serial.yaml \
   --local .local/starvla/station.yaml \
   --runtime --output .local/starvla/pi-serial.json
@@ -232,7 +232,7 @@ Follow the data path in this order when reviewing the integration:
 | `manimux/policies/capabilities.py` | Shared backend identity comparison for clients and runtime |
 | `manimux/policies/aac.py` | Geometry-based candidate features and selection on canonical joint chunks |
 | `manimux/policy_adapter/pose.py` | Apply explicit pose anchors and convert targets through configured offline FK/IK |
-| `scripts/validation/starvla_offline_probe.py` | Exercise native serving, action conversion and optional offline runtime |
+| `tests/validation/starvla_offline_probe.py` | Exercise native serving, action conversion and optional offline runtime |
 
 For another checkpoint using an existing schema, add a matching recipe and experiment.
 For a new training schema or sampler, implement it in StarVLA first and verify its

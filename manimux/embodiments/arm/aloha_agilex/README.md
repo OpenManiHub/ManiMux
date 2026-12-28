@@ -42,7 +42,7 @@ Included: two follower-arm URDFs and nine shared DAE meshes. The extraction:
 Regenerate from the original downloaded `aloha-agilex` folder, from the repository root:
 
 ```bash
-python scripts/assets/prepare_aloha_agilex.py --source /path/to/aloha-agilex
+python skills/manimux-development/scripts/assets/prepare_aloha_agilex.py --source /path/to/aloha-agilex
 ```
 
 The generated assets are for rendering and offline kinematics. They are not a

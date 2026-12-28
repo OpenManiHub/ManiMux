@@ -1,51 +1,92 @@
 ---
 name: manimux-deploy
-description: Set up and validate a ManiMux Demo (Mode 1) — either a hardware-free RoboGUI preview or a single real-robot free rollout (including RPent agent runs) — and hand off the 4 standalone manual launch commands. Also covers optional managed tmux launch when explicitly requested.
+description: Prepare a demo or study, verify its environments and return four manual launch commands. Also covers offline previews and managed deployment.
 ---
 
-# ManiMux Demo & Deployment (Mode 1: Demo / Free Rollout)
+# Deployment
 
-## Safety & semi-interactive rules
+Never start hardware services, connect controllers or cause motion without explicit permission.
+Default to manual commands. Never start services (including synthetic, background
+or tmux sessions) unless the user explicitly asks you to start them. Permission
+to launch a service does not authorize robot operation.
 
-- **Never touch hardware without explicit permission:** Do not connect controllers, start hardware services, enable actuators, or trigger `Prepare`, `Warmup`, `Start`, `Home`, or release. Leave physical controls in RoboGUI to the human operator.
-- **Keep the human informed & skip study boilerplate:** For a **Demo**, follow [`AGENTS.md`](../../AGENTS.md#semi-interactive-workflow-human-in-the-loop-at-every-stage) in order — **Stage 1: Robot** ([manimux-station-setup](../manimux-station-setup/SKILL.md)) → **Stage 2: Model** → **Stage 3: Recommended Default Strategy** ([manimux-inference](../manimux-inference/SKILL.md)) — confirming any uncertain bindings or model choices with the user. **Do not** ask for layout counts, repetitions, or scoring rubrics (those belong only to Mode 2: [manimux-experiments](../manimux-experiments/SKILL.md)).
-- **Default handoff is 4 manual terminal commands:** Unless the user *explicitly* asks you to launch services via `manimux up`, **do not start services yourself** — run offline checks and output the 4 standalone commands so the human launches each terminal cleanly.
+## Offline preview
 
-## Path A — Hardware-free RoboGUI Demo (no robot, no GPU)
+Check Python 3.11/3.12 and uv first. For a fresh checkout, prepare the root
+environment with `uv sync --locked --no-dev` from the repo root. Keep independent
+robot and model environments out of root sync.
 
-When the user wants to preview RoboGUI without hardware or model weights, give:
+- Visual preview only: give `uv run --locked --no-dev manimux-robogui --robot yam --demo --host 127.0.0.1 --port 8086`.
+- Synthetic trial: run
+  `uv run --locked --no-dev manimux inspect --summary --config-list manimux/configs/lists/example-synthetic.yaml`.
+  Give the [two commands](../../manimux/configs/experiments/example-synthetic/README.md)
+  for RoboGUI (without `--demo`) and Runtime. Skip `up`, `doctor`, station setup,
+  camera checks and model installs. Empty camera panes are expected. Use
+  **Prepare Run** for unscored practice. The 600-step budget is about six seconds.
 
-```bash
-uv run manimux-robogui --robot yam --demo --host 127.0.0.1 --port 8086
-```
+## Prepare a manual launch
 
-(Or for an offline closed-loop synthetic trial with `Prepare → Start → Pause → Finish → Scoring`, give the 2-terminal `manimux-robogui` + `manimux run --config-list manimux/configs/lists/example-synthetic.yaml` commands.) Label any recorded footage **synthetic preview**.
+1. Check the [station and environments](../manimux-station-setup/SKILL.md) even
+   on a first clone. Resolve missing SDKs, submodules and weights using the matching
+   [model runbook](../manimux-inference/references/deployment/). For a free rollout,
+   use one `--config`. For a [study](../manimux-experiments/SKILL.md), use `--config-list`.
+   A list offers both **Prepare Run** (unscored practice) and **Prepare Experiment**
+   (layout and repeat tracked, valid scores count toward study progress).
+2. Inspect the effective configuration once. Reuse a current result for unchanged
+   inputs. Run the applicable disconnected camera and local model or engine `--check`
+   in their own environments. Treat placeholder serials such as `REPLACE_LEFT_CAMERA`
+   as unresolved even when the check succeeds. A policy config check does not
+   verify weights. For hosted APIs, check the required environment variable
+   by name without printing its value. Skip local model startup and checks.
+3. For RPent, verify the isolated planner, measured workspace and motion profile.
+   Flag missing table calibration. Check offline motion construction and follow
+   [RPent acceptance](../manimux-development/references/rpent.md#acceptance-and-migration),
+   including the synthetic tool and Finish probes. For a new or modified integration,
+   require [disconnected validation](../manimux-development/SKILL.md#deployment-handoff-requires-a-complete-run-without-hardware-commands).
+4. Check `execute`, `move_to_start_on_connect`, required layout references and
+   video support. Some example recipes enable motion. Report blockers before
+   presenting commands as runnable. Follow the model's own
+   launcher, including [Ora](../manimux-inference/references/deployment/ora-yam.md)
+   and [Fast-RUA](../manimux-inference/references/deployment/fast-rua-yam.md).
 
-## Path B — Real-Robot Demo / Free Rollout (`--config`)
+## Manual launch commands
 
-1. **Resolve Robot → Model → Default Strategy (Stages 1–3):**
-   - Reuse or bind git-ignored `manimux/configs/local/station.yaml` ([manimux-station-setup](../manimux-station-setup/SKILL.md)).
-   - Select or write one minimal runtime `--config` YAML matching the model's [deployment runbook](../manimux-inference/references/deployment/) and confirmed default inference strategy ([manimux-inference](../manimux-inference/SKILL.md)). Free rollouts record to `data/trials/` without requiring a `--config-list` or rubric.
-2. **Run disconnected preflight checks (Stage 4):**
-   - Run `manimux inspect --config <recipe> --local <station>` and `manimux doctor --config <recipe> --local <station> --runtime-python <python> --policy-python <python> --json` (omit `--policy-python` for hosted Cloud APIs), plus applicable camera/model `--check` probes. None of these open hardware devices.
-   - If the policy/adapter integration is newly written or modified, also complete the [disconnected command-sink run](../manimux-development/SKILL.md#deployment-handoff-requires-a-complete-run-without-hardware-commands) before handoff.
-   - Report the validation results clearly to the user.
-3. **Output the 4 standalone manual launch commands (Stage 5 — Default):**
-   - Return **four labelled single-line commands (`1. Camera`, `2. Model / Engine`, `3. RoboGUI`, `4. Runtime`)** with verified target-host absolute paths following the [manual launch format](../manimux-experiments/SKILL.md#manual-launch-commands) (if using a Cloud API, note in slot 2 that no local model server is needed and remind the user to export the API key in Terminal 4).
-   - Remind the user: paste into 4 terminals, open RoboGUI (`http://127.0.0.1:8086`) with a physical E-Stop in reach to click **Prepare → Warmup → Start → Finish** manually, and **press `Ctrl-C` in `Runtime` first** when stopping.
+Complete the [first-trial review](../manimux-inference/SKILL.md#first-trial-with-a-checkpoint)
+before handing over commands. Reuse confirmation for the same settings.
+Once confirmed, flag any motion risk and give all four steps proactively.
+Offer a friendly, optional link to the saved config or list. Explain in one
+sentence which settings the operator can review there. Do not require a file
+review or another reply to receive commands.
+Tell the operator to run each local command in a separate terminal in order
+and keep the terminals open. Give each command its own single-line code block.
 
-## RPent physical-agent demo on a real station
+1. **Camera** — the selected camera service in its SDK environment.
+2. **Model / Engine** — the model runbook's launcher in its own environment.
+3. **RoboGUI** — the matching robot preset, host and port.
+4. **Runtime** — the robot interpreter and the selected config or list.
 
-When the user asks to run an **RPent** agent demo ([RPent contract](../manimux-development/references/rpent.md)):
+Each command must work in a fresh shell. Use quoted absolute paths and include
+any needed `cd` or non-secret settings on that same line. No shared variables.
+Use the same station, config/list and experiment ID where supported. For hosted
+or reused services, mark the slot external and name any required variable in the
+Runtime slot. Mark blocked steps and explain how to unblock them.
 
-1. **Isolated planner env:** Prepare `third_party/RPent/.venv` (`uv venv --python 3.11 && uv pip install -e ./third_party/RPent -e .`), keeping the robot env (e.g., `envs/yam/.venv`) separate. For a local `Fast-RUA` planner, also prepare the `vLLM` engine recipe ([`fast-rua-vllm.md`](../manimux-inference/references/deployment/fast-rua-vllm.md)).
-2. **Private configs under `manimux/configs/local/`:**
-   - Motion profile from `configs/agents/rpent_<robot>_motion.example.yaml` with measured TCP workspace bounds in `base_frame` (warn explicitly if no `path_validator` table extrinsics are configured).
-   - Agent recipe (`planner` / `engine.config`, motion profile, task) and runtime experiment inheriting the public RPent variant (e.g., `experiments/example-yam-pi05/put_bottles/rpent.yaml` or `example-yam-dream1/put_bottles/rpent.yaml`) with `Serial` base, chunk caps cleared, and blending off.
-3. **Disconnected verification:** Validate with `load_config`, offline `MotionTools` construction, `manimux doctor`, camera/policy `--check`, `scripts.validation.rpent_offline_probe`, and `scripts.validation.rpent_finish_probe` (must confirm zero commands after `Finish`). Then output the standalone manual terminal commands; the operator selects **RPent** in RoboGUI and controls **Prepare → Start → Pause / Finish**.
+After the commands, give a clickable RoboGUI URL using the selected browser
+host and port. Tell the operator to open it once the services are running.
+Do not claim it is live without checking. Once Runtime is ready, guide them
+to **Prepare Run** for a demo or **Prepare Experiment** for scoring.
+Use the actual panel name, **Demo setup** for a single config or **Trial setup**
+for an experiment list.
+Leave Prepare, Warmup, Start, Finish and Home to the operator with an E-stop
+in reach. Prepare or Home can move hardware. Stop Runtime first.
 
-## Optional managed `tmux` launch (`manimux up` — only when explicitly requested)
+## Managed launch
 
-Only if the user explicitly asks you to start and supervise services with `manimux up` (for a single qualified XPolicyLab or hosted API `--config`) and authorizes service startup:
-- Run `manimux up` in the background (use `--external-policy` / `--external-camera` to probe without adopting pre-existing services; never add `--once`), verify the rendered RoboGUI page, and **stop before `Prepare`** so the operator controls all motion.
-- Use `manimux status --json` for read-only health checks. On requested shutdown, send **at most one `SIGINT`** (`Ctrl-C` stops Runtime first); never send a second force-kill `SIGINT` or release torque without operator-confirmed physical arm support in RoboGUI Hardware Recovery.
+Only use `up` when requested and authorized. For a preflight alone use `doctor`
+with the same single supported `--config` and service options, or `--demo`.
+It checks the services it owns. Skip duplicate probes. Manual launches and lists
+do not require tmux or `doctor`.
+
+Use `status --json` for managed health. On authorized shutdown signal once,
+keep dependencies available through cleanup, and leave physical support and
+release confirmation to the operator. Never force shutdown or release torque.

@@ -13,7 +13,7 @@ Keep the checkpoint's horizon, native frequency, joint order, action meaning and
 normalization together. A foundation model with projection statistics from another
 dataset is not a matched post-training deployment. Statistics must be supplied by
 the operator; no installation's dataset-derived statistics ship in this repository.
-`scripts/datasets/prepare_lingbot_vla2_base_assets.py` requires an explicit `--stats`
+`manimux/policies/xpolicylab/prepare_lingbot_vla2_base_assets.py` requires an explicit `--stats`
 file and prepares an offline asset bundle without starting a model or robot.
 
 The experiment must use `action_dt_s = 1 / native_hz` and the checkpoint's full

@@ -452,7 +452,7 @@ an algorithm setting alone does not implement the model's sampling hooks.
 Use the [configuration guide](../../../guideline.html#retimed-rtc) and the
 `example-tianji-pi05/pack_plate` variants. Keep all three features opt-in. The
 existing RTC recipe remains the baseline. Verify ordinary joint execution and
-late-response recovery with `python -m scripts.validation.retimed_rtc_probe`.
+late-response recovery with `python -m tests.validation.retimed_rtc_probe`.
 This probe uses a virtual clock, a synthetic single arm and a local command sink.
 
 - Preserve checkpoint identity with `native_action_interval`. Use the playback
@@ -993,7 +993,7 @@ The gate is station data. `sigma_min` depends on the TCP site and on where the t
 place the arm, so derive it from that station's own demonstrations or rollouts:
 
 ```bash
-python -m scripts.setup.dls_gate_calibrate {teleop_dir} [--ee-site grasp_site]
+python -m tools.setup.dls_gate_calibrate {teleop_dir} [--ee-site grasp_site]
 ```
 
 It reads `*joint_pos*.npy` arm trajectories or ManiMux `data.zarr` recordings and

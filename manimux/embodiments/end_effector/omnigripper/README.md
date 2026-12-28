@@ -222,7 +222,7 @@ probe output are evidence of read-only feedback, not task success.
 
 ```bash
 python -m pip install -e '.[omnigripper]'
-python scripts/validation/omnigripper_readonly.py \
+python tests/validation/omnigripper_readonly.py \
   --config manimux/configs/experiments/example-flexiv/flexiv_omnigripper_readonly.yaml \
   --local <station.yaml>
 ```
@@ -292,7 +292,7 @@ No motor-enable, MIT target, Home or arm connection was issued by this check.
 Repeat using the same experiment/station as deployment:
 
 ```bash
-envs/flexiv/.venv/bin/python scripts/validation/omnigripper_readonly.py \
+envs/flexiv/.venv/bin/python tests/validation/omnigripper_readonly.py \
   --config .local/flexiv/pi05_stack_cube.yaml --duration 5 --hz 100 \
   --output .local/flexiv/pi05_gripper_readonly_result.json
 ```

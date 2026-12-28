@@ -31,8 +31,9 @@ RoboGUI work, examples and documentation.
    ```
 
 4. Describe what you verified and how (commands and results), and state what still needs
-   hardware or a checkpoint. Regression tests live in a local, Git-ignored `tests/`
-   workspace; report the test commands you ran instead of adding them to the PR.
+   hardware or a checkpoint. Keep regression tests in the ignored local `tests/` workspace.
+   Only reusable public probes and fixtures belong in `tests/validation/`.
+   Report local test commands in the PR.
 5. Do not commit recordings, weights, credentials, hardware addresses or machine-specific
    absolute paths. Use `${paths.checkpoints}`-style placeholders and `--local` station
    files.
