@@ -15,7 +15,7 @@ Run from the repository root in the ManiMux environment, with the local robot FK
 dependencies installed:
 
 ```bash
-.venv/bin/python scripts/validation/plot_chunk_speed.py \
+.venv/bin/python tools/diagnostics/plot_chunk_speed.py \
   --session data/experiments/EXPERIMENT/session-ID \
   --out data/analysis/chunk-speed
 ```
@@ -46,7 +46,7 @@ uses assembly-owned arm dimensions rather than a fixed seven-joint slice. The
 existing YAM environment can run the recorded-rollout report:
 
 ```bash
-envs/yam/.venv/bin/python scripts/validation/plot_chunk_speed.py \
+envs/yam/.venv/bin/python tools/diagnostics/plot_chunk_speed.py \
   --session /absolute/path/to/session-ID \
   --out data/analysis/chunk-speed/session-ID
 ```
@@ -113,6 +113,6 @@ call from its steady-state summary. The front/back comparison is descriptive:
 chunks in one rollout are correlated, and these plots do not identify a causal
 model, RTC, IK or executor fault.
 
-Report code lives in `scripts/validation/plot_chunk_speed.py` with frontend assets
-in `scripts/validation/chunk_speed_assets/`. Generated reports, previews, datasets
+Report code lives in `tools/diagnostics/plot_chunk_speed.py` with frontend assets
+in `tools/diagnostics/chunk_speed_assets/`. Generated reports, previews, datasets
 and native action archives belong under ignored `data/analysis/`, not in Git.

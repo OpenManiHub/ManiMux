@@ -207,7 +207,7 @@ canonical revision in its model environment, then export the resolved standalone
 recipe using the station's real bindings:
 
 ```bash
-python scripts/setup/export_chunktrust_backend.py \
+python tools/setup/export_chunktrust_backend.py \
   --config manimux/configs/experiments/example-yam-pi05/put_bottles/chunktrust_ahs.yaml \
   --local /path/to/station.yaml --output /tmp/chunktrust-backend.yaml
 ```
@@ -237,20 +237,20 @@ model-environment dependencies, a checkpoint or a physical station were validate
 ```bash
 git submodule update --init third_party/XPolicyLab
 uv sync --locked --extra xpolicylab --group dev
-uv run --locked --extra xpolicylab python scripts/validation/chunktrust_config_probe.py
-uv run --locked --extra xpolicylab python scripts/validation/chunktrust_core_probe.py \
+uv run --locked --extra xpolicylab python tests/validation/chunktrust_config_probe.py
+uv run --locked --extra xpolicylab python tests/validation/chunktrust_core_probe.py \
   --output /tmp/manimux-chunktrust-core.json
-uv run --locked --extra xpolicylab python scripts/validation/chunktrust_runtime_probe.py \
+uv run --locked --extra xpolicylab python tests/validation/chunktrust_runtime_probe.py \
   --output /tmp/manimux-chunktrust-runtime-probe
-uv run --locked --extra xpolicylab python scripts/validation/chunktrust_lifecycle_probe.py \
+uv run --locked --extra xpolicylab python tests/validation/chunktrust_lifecycle_probe.py \
   --output /tmp/manimux-chunktrust-lifecycle.json
-uv run --locked --extra xpolicylab python scripts/validation/chunktrust_wire_probe.py \
+uv run --locked --extra xpolicylab python tests/validation/chunktrust_wire_probe.py \
   --output /tmp/manimux-chunktrust-wire-probe
 CHUNKTRUST_BASELINE_EDGE=$(mktemp)
 git show c585eec2b4cb6534638281c969a5293c4d15cadf:manimux/runtime/edge.py > "$CHUNKTRUST_BASELINE_EDGE"
-uv run --locked --extra xpolicylab python scripts/validation/chunktrust_edge_probe.py \
+uv run --locked --extra xpolicylab python tests/validation/chunktrust_edge_probe.py \
   --output /tmp/manimux-chunktrust-edge-probe --baseline-edge "$CHUNKTRUST_BASELINE_EDGE"
-uv run --locked --extra xpolicylab python scripts/validation/chunktrust_backend_probe.py \
+uv run --locked --extra xpolicylab python tests/validation/chunktrust_backend_probe.py \
   --output /tmp/manimux-chunktrust-backend-probe
 ```
 

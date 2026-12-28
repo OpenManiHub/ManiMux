@@ -284,10 +284,10 @@ measured joints and base-frame flange poses, and closes without Enable, mode
 change, target, SDK Stop or Home:
 
 ```bash
-envs/flexiv/.venv/bin/python scripts/validation/flexiv_readonly_probe.py \
+envs/flexiv/.venv/bin/python tests/validation/flexiv_readonly_probe.py \
   --config .local/flexiv/joint.yaml --seconds 5
 # Public templates need an explicit station:
-# scripts/validation/flexiv_readonly_probe.py --config manimux/configs/experiments/example-flexiv/flexiv_joint.yaml \
+# tests/validation/flexiv_readonly_probe.py --config manimux/configs/experiments/example-flexiv/flexiv_joint.yaml \
 #   --local <station.yaml>
 ```
 

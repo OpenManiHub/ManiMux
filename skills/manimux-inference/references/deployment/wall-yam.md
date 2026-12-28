@@ -95,7 +95,7 @@ timestamps and does not establish live sensor synchronization.
 
 ```
 python -m manimux inspect --config /path/to/qualified-wall.yaml --local /path/to/station.yaml
-python -m scripts.validation.wall_api_probe --config /path/to/qualified-wall.yaml --local /path/to/station.yaml --recorded-observation /path/to/observation.npz --calls 3 --output /path/to/wall-probe.json
+python -m tests.validation.wall_api_probe --config /path/to/qualified-wall.yaml --local /path/to/station.yaml --recorded-observation /path/to/observation.npz --calls 3 --output /path/to/wall-probe.json
 ```
 
 For an explicit interface-only check, add `--model-state /path/to/state.json`

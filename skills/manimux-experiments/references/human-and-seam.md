@@ -84,7 +84,7 @@ Save reviewed boundary identities and their class alongside the numeric output.
 From the repo root, using an environment with the offline FK dependencies:
 
 ```bash
-"$MM_ANALYSIS_PY" scripts/validation/plot_chunk_handoffs.py \
+"$MM_ANALYSIS_PY" tools/diagnostics/plot_chunk_handoffs.py \
   --episode "$MM_EPISODE" \
   --robot-config "$MM_ROBOT_CONFIG" \
   --out "$MM_NEW_ANALYSIS_DIR" \

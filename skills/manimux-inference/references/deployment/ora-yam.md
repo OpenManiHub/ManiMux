@@ -13,11 +13,11 @@ Select `sglang` or `trtllm` below. Each uses its own frozen uv environment.
 ```bash
 git submodule update --init -- third_party/Ora
 ENGINE=sglang
-scripts/setup/ora.sh "$ENGINE"
-scripts/setup/ora.sh weights
+tools/setup/ora.sh "$ENGINE"
+tools/setup/ora.sh weights
 ```
 
-Rerun `scripts/setup/ora.sh sglang` after changing the Ora pin or launcher patch.
+Rerun `tools/setup/ora.sh sglang` after changing the Ora pin or launcher patch.
 It builds a private launcher in `envs/sglang/.venv/manimux-ora/` inside the Ora checkout.
 ManiMux opens one native SGLang engine. Ora handles sessions, generation and action decoding.
 
@@ -68,6 +68,6 @@ Keep Ora's `qpsolvers==4.12.0` override if `uv pip check` flags `i2rt`.
 
 ```bash
 git submodule update --init -- third_party/Ora
-scripts/setup/ora.sh yam
-scripts/setup/ora.sh --check yam
+tools/setup/ora.sh yam
+tools/setup/ora.sh --check yam
 ```

@@ -95,7 +95,7 @@ bash third_party/XPolicyLab/policy/Isaac_05/setup_eval_policy_server.sh \
 Terminal 2:
 
 ```bash
-envs/isaac-0.5/.venv/bin/python scripts/validation/isaac05_forward_probe.py \
+envs/isaac-0.5/.venv/bin/python tests/validation/isaac05_forward_probe.py \
   --server ws://127.0.0.1:8504 \
   --instruction "Pick up the object."
 ```

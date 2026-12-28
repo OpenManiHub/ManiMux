@@ -15,7 +15,7 @@ are retained. Its broad source bounds are not calibrated device motion limits.
 The default TCP is `link6`, in `base_link`, using the URDF's absolute arm-base
 origin, not the SDK solver's zero-pose position reference.
 
-Run `scripts/assets/prepare_arx_x5.py --help` to regenerate this model
+Run `skills/manimux-development/scripts/assets/prepare_arx_x5.py --help` to regenerate this model
 from the pinned sources. SDK source and compiled libraries remain external.
 
 `arm.py` owns offline model loading. `controller.py` owns parent-side calibration

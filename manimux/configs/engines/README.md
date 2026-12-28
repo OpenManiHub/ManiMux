@@ -13,7 +13,7 @@ Use one environment per backend on Linux x86-64. Run from the repo root.
 Choose one backend. Skip installation if you already have a compatible environment.
 
 ```bash
-scripts/setup/engines.sh sglang
+tools/setup/engines.sh sglang
 ```
 
 Set the matching path in your private `manimux/configs/local/engines.yaml`.

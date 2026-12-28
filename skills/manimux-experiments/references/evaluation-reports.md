@@ -229,7 +229,7 @@ with the experiment for reproducibility. No timing labels are inferred for old e
   The saved rubric must match the episode metadata. Different rubrics have separate
   score summaries. Legacy binary labels do not acquire synthetic bottle counts.
 - The trajectory importer accepts complete `overlap-metrics.json` artifacts from
-  `scripts/validation/plot_chunk_handoffs.py`. It checks episode identity, input
+  `tools/diagnostics/plot_chunk_handoffs.py`. It checks episode identity, input
   metadata hashes, metric schema and numeric fields. Different metric definitions,
   windows, action intervals, FK configuration hashes or implementation hashes within
   a setting are excluded from aggregate curves.

@@ -303,7 +303,7 @@ The SDK pacing default is separately 20 Hz; it is not authoritative model
 timing and ManiMux does not use its pacing. Single-frame acceptance and finite
 actions are interface evidence, not proof of task quality or continuous motion.
 Latency trimming can exhaust the horizon, even with Smooth.
-Use `scripts/validation/dream_api_probe.py` for a hardware-free worker/adapter/
+Use `tests/validation/dream_api_probe.py` for a hardware-free worker/adapter/
 executor check; it sends synthetic images and writes local evidence only.
 For recorded representative inputs, use `--recorded-observation <observation.npz>`
 with `image__<camera-name>` RGB arrays and `state__<group-name>` joint/gripper
@@ -396,7 +396,7 @@ Non-finite values and non-unit quaternions fail with row diagnostics.
 
 The template is `manimux/configs/experiments/example-yam-poke/serial.yaml`, with
 unfilled station transforms and hardware execution disabled. It is not a
-qualified real-station rollout. `scripts/validation/poke_api_probe.py` uses
+qualified real-station rollout. `tests/validation/poke_api_probe.py` uses
 recorded observations and the process worker, without creating a device driver.
 With configured transforms it checks FK, inference, IK, timeline admission and
 Smooth would-be commands. `--model-state <json>` explicitly selects an

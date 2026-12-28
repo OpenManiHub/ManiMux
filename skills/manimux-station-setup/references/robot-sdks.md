@@ -95,10 +95,10 @@ From the repository root, select the SDKs installed in this environment:
 
 ```bash
 # PiPER only; ARX native paths are not required.
-envs/aloha/.venv/bin/python scripts/setup/check_can_arm_sdks.py --sdk piper
+envs/aloha/.venv/bin/python tools/setup/check_can_arm_sdks.py --sdk piper
 
 # Both official SDKs, after configuring ARX library paths.
-envs/aloha/.venv/bin/python scripts/setup/check_can_arm_sdks.py --sdk both
+envs/aloha/.venv/bin/python tools/setup/check_can_arm_sdks.py --sdk both
 ```
 
 Use `--sdk arx` for X5 alone. Missing imports, required methods or FK mismatches

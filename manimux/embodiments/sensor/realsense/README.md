@@ -55,8 +55,8 @@ See [camera recipes and the full supported option list](../../../configs/embodim
 From the repository root, run these in separate terminals on the same computer:
 
 ```bash
-envs/yam/.venv/bin/python -m scripts.validation.realsense_qr_latency --show-qr
-envs/yam/.venv/bin/python -m scripts.validation.realsense_qr_latency --camera front --csv /tmp/realsense-front.csv
+envs/yam/.venv/bin/python -m tools.diagnostics.realsense_qr_latency --show-qr
+envs/yam/.venv/bin/python -m tools.diagnostics.realsense_qr_latency --camera front --csv /tmp/realsense-front.csv
 ```
 
 The camera must be released by other applications first. The diagnostic reuses the
