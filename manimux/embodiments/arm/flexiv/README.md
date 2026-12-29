@@ -278,18 +278,10 @@ Loader/wire-codec tests decode joint and pose chunks, including unreachable-pose
 rejection and regression coverage for the existing one-gripper PoseAdapter path.
 They do not establish robot motion, camera readiness or trained-model task success.
 
-The first live gate is a read-only feedback/FK probe. It refuses an executing
-experiment or `enable_on_connect`, connects the configured serials, prints fresh
-measured joints and base-frame flange poses, and closes without Enable, mode
-change, target, SDK Stop or Home:
-
-```bash
-envs/flexiv/.venv/bin/python tests/validation/flexiv_readonly_probe.py \
-  --config .local/flexiv/joint.yaml --seconds 5
-# Public templates need an explicit station:
-# tests/validation/flexiv_readonly_probe.py --config manimux/configs/experiments/example-flexiv/flexiv_joint.yaml \
-#   --local <station.yaml>
-```
+For the first operator-authorized hardware check, use read-only feedback and
+forward kinematics. Verify that execution and `enable_on_connect` are disabled.
+Check fresh measured joints and base-frame flange poses for each configured
+serial. Close without Enable, mode changes, targets, SDK Stop or Home.
 
 ## NRT hand guiding
 

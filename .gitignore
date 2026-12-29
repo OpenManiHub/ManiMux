@@ -51,16 +51,10 @@ logs/
 *.ckpt
 # Regression tests and their launchers stay local; do not commit or force-add them.
 **/**/test*
-!/tests/
-/tests/*
-!/tests/__init__.py
-!/tests/validation/
+/tests/
 # Private calibration and checkpoint-specific diagnostics stay local.
 /tools/setup/yam_*.py
 /tools/setup/yam_*.html
-/tests/validation/molmoact2_*probe.py
-/tests/validation/*_audit.py
-/tests/validation/benchmark_*.py
 # Ignore legacy local scripts left by older branches.
 /scripts/
 

@@ -161,15 +161,8 @@ and how sending is scheduled, not a requirement to solve IK live on every tick.
 Residual checks on predicted substeps do not establish executed Cartesian path
 equivalence.
 
-Reproduce offline checks without any devices:
-
-```bash
-.venv/bin/python -m pytest tests/unit/test_tianji_diff_ik.py tests/unit/test_umi_dp_tianji.py
-.venv/bin/python tests/validation/tianji_diff_ik_parity.py \
-  --reference /path/to/tianji-control --output /tmp/tianji-diff-parity.json
-.venv/bin/python tests/validation/umi_dp_tianji_decode_probe.py \
-  --ik-backend diff --output /tmp/umi-dp-diff-decode.json
-```
+Check numerical parity against the matching Tianji controller revision and
+exercise UMI-DP decoding with the differential IK backend offline.
 
 Keep measured solver timings, parity receipts, dependency versions and selected
 checkpoint results in private records. Report offline numerical checks separately

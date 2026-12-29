@@ -85,7 +85,8 @@ for both arms; adapter construction fails until they are explicitly configured.
 ## Disconnected validation
 
 `manimux inspect` resolves configuration without contacting the provider or
-hardware. It does not validate missing geometric transforms. The probe below
+hardware. It does not validate missing geometric transforms. The WALL probe in the
+[validation archive](https://github.com/OpenManiHub/ManiMux/blob/bfd096f5f6dc629b6743086a711a1932cbe53e48/scripts/validation/snapshots/README.md)
 constructs only offline geometry, a policy worker and timeline/Smooth execution;
 it never constructs a hardware driver. Provide an NPZ with
 `image__d405_front`, `image__d405_left`, `image__d405_right` uint8 RGB arrays and
@@ -95,10 +96,9 @@ timestamps and does not establish live sensor synchronization.
 
 ```
 python -m manimux inspect --config /path/to/qualified-wall.yaml --local /path/to/station.yaml
-python -m tests.validation.wall_api_probe --config /path/to/qualified-wall.yaml --local /path/to/station.yaml --recorded-observation /path/to/observation.npz --calls 3 --output /path/to/wall-probe.json
 ```
 
-For an explicit interface-only check, add `--model-state /path/to/state.json`
+For an interface-only check with the archived probe, supply `--model-state /path/to/state.json`
 containing `left_ee_pose` and `right_ee_pose` in xyz/wxyz provider coordinates.
 This mode skips FK/IK and command generation; it is not station qualification.
 The shared response recorder retains raw replies before parsing/rejection and
