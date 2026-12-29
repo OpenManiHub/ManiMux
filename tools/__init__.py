@@ -1,1 +1,1 @@
-"""Optional setup and diagnostic tools for source checkouts."""
+"""Optional station setup tools for source checkouts."""

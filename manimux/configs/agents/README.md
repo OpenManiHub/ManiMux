@@ -20,5 +20,5 @@ fail on purpose until you fill them in.
 
 The RPent experiment must use the Serial bridge contract (Serial, first step when ready,
 no blending, chunk IK); see the
-[RPent integration reference](../../../skills/manimux-development/references/rpent.md)
+[RPent integration reference](../../agents/rpent/README.md)
 and [agent integration](../../../guideline.html#agent-integrations) in the user guide.

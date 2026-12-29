@@ -317,6 +317,6 @@ Select it through `execution.ik.solver: differential` in step mode; the
 `ee_umi_diffik_serial.yaml` and `ee_umi_diffik_async.yaml` examples supply all
 parameters. It produces bounded incremental commands using separate previous
 command and measured joints, rather than claiming exact pose convergence.
-See the [execution contract](../../../../skills/manimux-development/references/runtime-config.md#flexiv-execution-time-differential-ik)
+See the [execution contract](../../../configs/executor/README.md#flexiv-execution-time-differential-ik)
 for limits, shared failures and recording. The static `ik_flange()` solver remains
 available for chunk/native-step IK and geometric queries.

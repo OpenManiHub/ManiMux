@@ -67,7 +67,7 @@ environment, never in YAML or commits.
 Enable actuation in a private variant only after the RPent offline and Finish checks. For
 counted, scored trials, use these commands instead.
 
-For scored trials, save a [Top reference](../../../../skills/manimux-experiments/references/reference-images.md)
+For scored trials, save a [Top reference](../../../robogui/experiment/README.md)
 for each selected layout before **Prepare Experiment**. **Prepare Run** does not require one.
 
 **1. Camera**

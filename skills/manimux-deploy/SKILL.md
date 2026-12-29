@@ -28,7 +28,7 @@ robot and model environments out of root sync.
 
 1. Check the [station and environments](../manimux-station-setup/SKILL.md) even
    on a first clone. Resolve missing SDKs, submodules and weights using the matching
-   [model runbook](../manimux-inference/references/deployment/). For a free rollout,
+   [model runbook](../../manimux/configs/policy/README.md#deployment-guides). For a free rollout,
    use one `--config`. For a [study](../manimux-experiments/SKILL.md), use `--config-list`.
    A list offers both **Prepare Run** (unscored practice) and **Prepare Experiment**
    (layout and repeat tracked, valid scores count toward study progress).
@@ -40,14 +40,14 @@ robot and model environments out of root sync.
    by name without printing its value. Skip local model startup and checks.
 3. For RPent, verify the isolated planner, measured workspace and motion profile.
    Flag missing table calibration. Check offline motion construction and follow
-   [RPent acceptance](../manimux-development/references/rpent.md#acceptance-and-migration),
+   [RPent acceptance](../../manimux/agents/rpent/README.md#acceptance-and-migration),
    including the synthetic tool and Finish probes. For a new or modified integration,
    require [disconnected validation](../manimux-development/SKILL.md#deployment-handoff-requires-a-complete-run-without-hardware-commands).
 4. Check `execute`, `move_to_start_on_connect`, required layout references and
    video support. Some example recipes enable motion. Report blockers before
    presenting commands as runnable. Follow the model's own
-   launcher, including [Ora](../manimux-inference/references/deployment/ora-yam.md)
-   and [Fast-RUA](../manimux-inference/references/deployment/fast-rua-yam.md).
+   launcher, including [Ora](../../manimux/policies/ora/README.md)
+   and [Fast-RUA](../../manimux/agents/fast_rua/README.md).
 
 ## Manual launch commands
 

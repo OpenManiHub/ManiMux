@@ -1,30 +1,77 @@
 # Policy deployment recipes
 
 These recipes select the model artifacts and inference settings for a ManiMux
-experiment. XPolicyLab consumes their model parameters and owns model loading,
+experiment. For XPolicyLab recipes, the backend consumes the model parameters and owns model loading,
 preprocessing, normalization, sampling and the shared policy server.
+
+## Deployment guides
+
+Select the model and robot together. Check the [sampling matrix](../inference/README.md#model-sampling-matrix) before changing strategies.
+
+### YAM
+
+- [ABC-DiT on YAM](abc_dit/README.md)
+- [Diffusion Policy on YAM](../../policy_adapter/dp/README.md)
+- [Fast-RUA on dual YAM](../../agents/fast_rua/README.md)
+- [GR00T on YAM](groot/README.md)
+- [InternW0-Delta + YAM](internw0/README.md)
+- [LingBot-VLA2 on YAM](lingbot-vla2/README.md)
+- [MolmoAct2 + YAM deployment](molmoact2/README.md)
+- [OpenWAM through XPolicyLab](openwam/README.md)
+- [Ora on YAM](../../policies/ora/README.md)
+- [Pi05 + YAM deployment](pi05/yam/README.md#pi05--yam-deployment)
+- [Pi05 joint+EEF checkpoint: YAM EEF execution](pi05/yam/README.md#pi05-jointeef-checkpoint-yam-eef-execution)
+- [SAPolicy on YAM](../../policy_adapter/sapolicy/README.md)
+- [WALL API on YAM](../../policies/wall/README.md)
+- [Xiaomi Robotics 1 on YAM](xiaomi-xr1/yam/README.md)
+
+### Tianji
+
+- [Pi05 pack-plate profile on Tianji](pi05/tianji/pack_plate/README.md#pi05-pack-plate-profile-on-tianji)
+- [Pi05 inter-hand-relative state on Tianji](pi05/tianji/pack_plate/README.md#pi05-inter-hand-relative-state-on-tianji)
+- [Pi05 zero-pose / Tianji–TacCap](pi05/tianji/README.md)
+- [UMI Diffusion Policy on Tianji–TacCap](umi_dp/README.md)
+- [Xiaomi Robotics 1 on Tianji with TacCap](xiaomi-xr1/tianji/README.md)
+
+### Flexiv
+
+- [Pi05 on Flexiv with OmniGripper](pi05/flexiv/README.md)
+
+### Offline
+
+- [Cosmos3 offline inference guide](../../policies/xpolicylab/README.md#cosmos3-offline-inference-guide)
+- [Isaac 0.5 offline integration guide](isaac05/README.md)
+- [SmolVLA offline integration](../../policies/lerobot/README.md)
+- [StarVLA offline integration](../../policies/starvla/README.md)
+
+### Serving
+
+- [Fast-RUA vLLM engine](../engines/fast_rua/README.md#fast-rua-vllm-engine)
+- [XPolicyLab integration guide](../../policies/xpolicylab/README.md#xpolicylab-integration-guide)
+
+## Published recipes
 
 Recipes are named `<model>/<embodiment>/[<task>/]<recipe>.yaml`. Published recipes:
 
 | Recipe | Model and checkpoint | Used by |
 | --- | --- | --- |
 | [`pi05/yam/put-bottles/joint.yaml`](pi05/yam/put-bottles/joint.yaml) | Pi05 finetuned on YAM put-bottles, joint actions, 50 rows | [`example-yam-pi05`](../experiments/example-yam-pi05/README.md) |
-| [`pi05/yam/finetune.yaml`](pi05/yam/finetune.yaml) | Pi05 YAM finetune `robocurve/pi05-yam-molmoact2`, 16 rows | `servers.pi05` default, algorithm reproductions |
+| [`pi05/yam/finetune.yaml`](pi05/yam/finetune.yaml) | Pi05 YAM finetune `robocurve/pi05-yam-molmoact2`, 16 rows | `servers.pi05` default |
 | [`pi05/droid/jointpos.yaml`](pi05/droid/jointpos.yaml) | openpi `pi05_droid_jointpos`, Franka joint positions | [`example-franka`](../experiments/example-franka/_base_.yaml) |
 | [`pi05/tianji/pack_plate/wrist-only.yaml`](pi05/tianji/pack_plate/wrist-only.yaml) | Pi05 Tianji pack-plate, wrist cameras, EE poses | [`example-tianji-pi05`](../experiments/example-tianji-pi05/README.md) |
-| [`pi05/tianji/pack_plate/inter-hand-relative-step{20000,59999}.yaml`](pi05/tianji/pack_plate/) | Pi05 Tianji pack-plate, inter-hand-relative state | [runbook](../../../skills/manimux-inference/references/deployment/pi05-tianji-pack-plate-inter-hand-relative.md) |
-| [`openwam/yam/finetune.yaml`](openwam/yam/finetune.yaml) | OpenWAM YAM finetune template; set `ckpt_dir` | [runbook](../../../skills/manimux-inference/references/deployment/openwam-yam.md) |
-| [`lingbot-vla2/yam/base.yaml`](lingbot-vla2/yam/base.yaml) | LingBot-VLA2 6B base with YAM projection stats | [runbook](../../../skills/manimux-inference/references/deployment/lingbot-vla2-yam.md) |
+| [`pi05/tianji/pack_plate/inter-hand-relative.yaml`](pi05/tianji/pack_plate/inter-hand-relative.yaml) | Pi05 Tianji pack-plate, inter-hand-relative state | [runbook](pi05/tianji/pack_plate/README.md#pi05-inter-hand-relative-state-on-tianji) |
+| [`openwam/yam/finetune.yaml`](openwam/yam/finetune.yaml) | OpenWAM YAM finetune template; set `ckpt_dir` | [runbook](openwam/README.md) |
+| [`lingbot-vla2/yam/base.yaml`](lingbot-vla2/yam/base.yaml) | LingBot-VLA2 6B base with YAM projection stats | [runbook](lingbot-vla2/README.md) |
 | [`lingbot-vla2/yam/finetune.yaml`](lingbot-vla2/yam/finetune.yaml) | LingBot-VLA2 finetune template; set the artifact paths | same runbook |
 | [`xiaomi-xr1/yam/base.yaml`](xiaomi-xr1/yam/base.yaml) | Xiaomi Robotics 1 5B base with YAM projection stats | `servers.xr1` default |
-| [`xiaomi-xr1/tianji/pass_ball/example.yaml`](xiaomi-xr1/tianji/pass_ball/example.yaml) | Xiaomi Robotics 1 Tianji pass-ball post-train | [runbook](../../../skills/manimux-inference/references/deployment/xiaomi-xr1-tianji-taccap.md) |
-| [`abc_dit/yam/put-bottles/pretrained-200k.yaml`](abc_dit/yam/put-bottles/pretrained-200k.yaml) | ABC-DiT XL 200k pretrain, zero-shot | [runbook](../../../skills/manimux-inference/references/deployment/abc-dit-yam.md) |
-| [`groot/yam/finetune.yaml`](groot/yam/finetune.yaml) | GR00T N1.7 YAM finetune | [runbook](../../../skills/manimux-inference/references/deployment/gr00t-yam.md) |
+| [`xiaomi-xr1/tianji/pass_ball/example.yaml`](xiaomi-xr1/tianji/pass_ball/example.yaml) | Xiaomi Robotics 1 Tianji pass-ball post-train | [runbook](xiaomi-xr1/tianji/README.md) |
+| [`abc_dit/yam/put-bottles/pretrained-200k.yaml`](abc_dit/yam/put-bottles/pretrained-200k.yaml) | ABC-DiT XL 200k pretrain, zero-shot | [runbook](abc_dit/README.md) |
+| [`groot/yam/finetune.yaml`](groot/yam/finetune.yaml) | GR00T N1.7 YAM finetune | [runbook](groot/README.md) |
 | [`umi_dp/tianji/pass_ball/default.yaml`](umi_dp/tianji/pass_ball/default.yaml) | UMI Diffusion Policy template for Tianji; set the checkpoint | `servers.umi_dp` default |
-| [`isaac05/libero/base.yaml`](isaac05/libero/base.yaml) | Isaac-0.5 LIBERO, offline forward check | [runbook](../../../skills/manimux-inference/references/deployment/isaac05-offline.md) |
+| [`isaac05/libero/base.yaml`](isaac05/libero/base.yaml) | Isaac-0.5 LIBERO, offline forward check | [runbook](isaac05/README.md) |
 | [`poke/yam/api.yaml`](poke/yam/api.yaml) | Hosted Poke API; no local server | [`example-yam-poke`](../experiments/example-yam-poke/serial.yaml) |
 
-For [WALL on YAM](../../../skills/manimux-inference/references/deployment/wall-yam.md),
+For [WALL on YAM](../../policies/wall/README.md),
 supply a local policy recipe and verify both arm frames before execution.
 
 To serve your own checkpoint, copy the closest recipe, point its artifact paths at your

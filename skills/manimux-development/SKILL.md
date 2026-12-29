@@ -7,24 +7,25 @@ description: Implement or review ManiMux drivers, policy adapters, agent bridges
 
 Never start hardware services, connect a robot or cause motion without explicit permission.
 Use fake devices and disconnected command sinks. Check existing configuration support
-before introducing code. Read the relevant [engineering guidance](references/agent-guide.md)
+before introducing code. Read the relevant [engineering guidance](README.md)
 and follow local instructions in the component you edit.
 
 ## Choose the owning layer
 
 | Change | Reference |
 | --- | --- |
-| Arm, gripper, camera, SDK or kinematics | [Components](references/components.md) |
-| Model client, sampler or action adapter | [Shared contract](references/policies.md#mandatory-shared-contract-for-every-model-and-backend) |
-| Agent integration | [Harnesses](references/agent-guide.md#harness-frameworks) · [RPent](references/rpent.md) |
-| Scheduling, IK, executor or RoboGUI | [Runtime](references/runtime-config.md) · [Execution](references/execution.md) |
-| Timing or hardware diagnostics | [Timing](references/control-timing.md) · [Sent commands](references/sent-command-recording.md) · [Tianji](references/tianji-control.md) |
+| Arm, gripper, camera, SDK or kinematics | [Components](../../manimux/embodiments/README.md) |
+| Model client, sampler or action adapter | [Shared contract](../../manimux/policies/README.md#mandatory-shared-contract-for-every-model-and-backend) |
+| Agent integration | [Harnesses](README.md#harness-frameworks) · [RPent](../../manimux/agents/rpent/README.md) |
+| Scheduling, IK or executor | [Runtime](../../manimux/runtime/README.md#runtime-robogui-and-configuration-ownership) · [Execution](../../manimux/runtime/executors/README.md) |
+| Display, replay or experiment selection | [RoboGUI](../../manimux/robogui/README.md) · [Config lists](../../manimux/configs/lists/README.md) |
+| Timing or hardware diagnostics | [Timing](../../manimux/recording/README.md#control-loop-timing) · [Sent commands](../../manimux/embodiments/robot/yam/README.md#submitted-and-sent-yam-commands) · [Tianji](../../manimux/embodiments/arm/tianji/README.md) |
 
 Trace the YAML through its loader to the implementation. Keep SDK quirks in the
 component and model implementations upstream. Share adapters, command validation
 and one device lifecycle across policy and agent execution. Preserve IK failure
 handling, warmup parity, pause and finish semantics. Before changing cleanup or
-Home, review [hardware exit safety](references/components.md#hardware-exit-safety).
+Home, review [hardware exit safety](../../manimux/embodiments/README.md#hardware-exit-safety).
 Test faults offline. Failed Home must never trigger automatic torque release.
 
 ## Deployment handoff requires a complete run without hardware commands

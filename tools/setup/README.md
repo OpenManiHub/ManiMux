@@ -3,11 +3,11 @@
 | Script | Use |
 | --- | --- |
 | `check_can_arm_sdks.py` | Verify installed PiPER / X5 SDK bindings offline (below) |
-| `dls_gate_calibrate.py` | Derive the YAM DLS `singularity_gate` from this station's recordings ([DLS gate](../../skills/manimux-development/references/runtime-config.md)) |
-| `export_chunktrust_backend.py` | Write a standalone XPolicyLab recipe for a ChunkTrust backend ([ChunkTrust](../../skills/manimux-inference/references/chunktrust.md)) |
-| `setup_openwam_local_env.sh` | Create the OpenWAM model environment ([OpenWAM runbook](../../skills/manimux-inference/references/deployment/openwam-yam.md)) |
+| `dls_gate_calibrate.py` | Derive the YAM DLS `singularity_gate` from this station's recordings ([DLS gate](../../manimux/runtime/README.md#runtime-robogui-and-configuration-ownership)) |
+| `export_chunktrust_backend.py` | Write a standalone XPolicyLab recipe for a ChunkTrust backend ([ChunkTrust](../../manimux/runtime/chunktrust/README.md)) |
+| `setup_openwam_local_env.sh` | Create the OpenWAM model environment ([OpenWAM runbook](../../manimux/configs/policy/openwam/README.md)) |
 | `engines.sh` | [Install vLLM, SGLang or TensorRT-LLM](../../manimux/configs/engines/README.md) |
-| `ora.sh` | [Set up Ora](../../skills/manimux-inference/references/deployment/ora-yam.md) with SGLang or TensorRT-LLM, BF16 weights and optional YAM dependencies |
+| `ora.sh` | [Set up Ora](../../manimux/policies/ora/README.md) with SGLang or TensorRT-LLM, BF16 weights and optional YAM dependencies |
 | `franka-linux-cp312.txt` | Pinned FR3 Franky/libfranka SDK artifact |
 
 The Python scripts print their options with `--help`; none of these helpers opens a device.
@@ -20,7 +20,7 @@ README and public user guide describe the firmware and control contract.
 
 `check_can_arm_sdks.py` verifies the official PiPER and X5 bindings used by the
 ManiMux controllers. Install the selected SDK following the
-[installation guide](../../skills/manimux-station-setup/references/robot-sdks.md), then run from the repository root:
+[installation guide](../../manimux/embodiments/robot/can_arms/README.md#arx-x5-and-piper-sdk-installation), then run from the repository root:
 
 ```bash
 envs/aloha/.venv/bin/python tools/setup/check_can_arm_sdks.py --sdk piper

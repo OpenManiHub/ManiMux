@@ -63,8 +63,8 @@
 
 ## 📰 动态
 
-- **2026-12** — 新增 [**Ora**](skills/manimux-inference/references/deployment/ora-yam.md)（**SGLang** / **TRT-LLM** 服务）、[**Fast-RUA**](skills/manimux-inference/references/deployment/fast-rua-yam.md)（本地 **vLLM** 规划智能体）、[**WALL-OSS API**](skills/manimux-inference/references/deployment/wall-yam.md)、[**RealMan RM65-6FB**](manimux/embodiments/arm/realman/README.md)、自适应 Async/TrainRTC 执行步长，以及 **Flash UMI (`ReClock`)**（[Retimed RTC](https://sii-liulab.github.io/manimux/guideline.html#retimed-rtc) + [Sigmoid 衔接](https://sii-liulab.github.io/manimux/guideline.html#sigmoid-handoff) + [关节速度前馈补偿](https://sii-liulab.github.io/manimux/guideline.html#position-lead)）。
-- **2026-11** — 集成 [**MolmoAct2**](skills/manimux-inference/references/deployment/molmoact2-yam.md)（CUDA Graph）、[**InternW0-Delta**](skills/manimux-inference/references/deployment/internw0-yam.md)、`VLASH`、双臂 [**Flexiv Rizon 4s + OmniGripper**](skills/manimux-inference/references/deployment/pi05-flexiv.md)、[**SmolVLA**](skills/manimux-inference/references/deployment/smolvla-offline.md) 与 [**LeRobotDataset v3** 导出](https://sii-liulab.github.io/manimux/guideline.html#lerobot-export)。
+- **2026-12** — 新增 [**Ora**](manimux/policies/ora/README.md)（**SGLang** / **TRT-LLM** 服务）、[**Fast-RUA**](manimux/agents/fast_rua/README.md)（本地 **vLLM** 规划智能体）、[**WALL-OSS API**](manimux/policies/wall/README.md)、[**RealMan RM65-6FB**](manimux/embodiments/arm/realman/README.md)、自适应 Async/TrainRTC 执行步长，以及 **Flash UMI (`ReClock`)**（[Retimed RTC](https://sii-liulab.github.io/manimux/guideline.html#retimed-rtc) + [Sigmoid 衔接](https://sii-liulab.github.io/manimux/guideline.html#sigmoid-handoff) + [关节速度前馈补偿](https://sii-liulab.github.io/manimux/guideline.html#position-lead)）。
+- **2026-11** — 集成 [**MolmoAct2**](manimux/configs/policy/molmoact2/README.md)（CUDA Graph）、[**InternW0-Delta**](manimux/configs/policy/internw0/README.md)、`VLASH`、双臂 [**Flexiv Rizon 4s + OmniGripper**](manimux/configs/policy/pi05/flexiv/README.md)、[**SmolVLA**](manimux/policies/lerobot/README.md) 与 [**LeRobotDataset v3** 导出](https://sii-liulab.github.io/manimux/guideline.html#lerobot-export)。
 - **2026-10** — 新增 [**ChunkTrust AHS**](https://sii-liulab.github.io/manimux/guideline.html#chunktrust)、[**Poke-Aurora**](https://sii-liulab.github.io/manimux/guideline.html#poke-api) 与 [**Dream-1**](manimux/configs/experiments/example-yam-dream1/README.md) 云端 API、[**Franka FR3 + Robotiq**](https://sii-liulab.github.io/manimux/guideline.html#franka-deployment)，以及 [**RPent**](https://sii-liulab.github.io/manimux/guideline.html#agent-integrations) 智能体（支持本地 **vLLM** / **Fast-RUA**、Codex、Claude Code）。
 
 ---
@@ -108,7 +108,7 @@ uv run --locked --no-dev manimux run --config-list manimux/configs/lists/example
 
 ## 🧩 全栈生态
 
-<sub>鼠标悬浮任一条目可查看简介 · 完整目录与兼容性：<a href="https://sii-liulab.github.io/manimux/guideline.html#support">支持目录与采样矩阵</a> · <a href="skills/manimux-inference/references/deployment/xpolicylab.md">XPolicyLab 部署配方</a>（<a href="https://github.com/Cuzyoung/XPolicyLab/blob/cb32f9f66a70acfe322e8477c8c345d11a354377/README.md">上游模型库</a>）· <code>*</code> 实验性硬件。</sub>
+<sub>鼠标悬浮任一条目可查看简介 · 完整目录与兼容性：<a href="https://sii-liulab.github.io/manimux/guideline.html#support">支持目录与采样矩阵</a> · <a href="manimux/configs/policy/README.md#deployment-guides">模型部署指南</a> · <a href="manimux/policies/xpolicylab/README.md#xpolicylab-integration-guide">XPolicyLab 部署配方</a>（<a href="https://github.com/Cuzyoung/XPolicyLab/blob/cb32f9f66a70acfe322e8477c8c345d11a354377/README.md">上游模型库</a>）· <code>*</code> 实验性硬件。</sub>
 
 <table>
   <thead>
@@ -134,15 +134,15 @@ uv run --locked --no-dev manimux run --config-list manimux/configs/lists/example
       <td>
         <strong>云端 API 与代表 VLA</strong><br>
         <a id="dream-1-hosted-inference"></a><a href="manimux/configs/experiments/example-yam-dream1/README.md" title="免本地显卡 30 Hz 双臂关节云端 API">Dream-1</a>&nbsp;·
-        <a href="skills/manimux-inference/references/deployment/wall-yam.md" title="WALL-OSS-1.0 鉴权流式 MessagePack API">WALL-OSS</a>&nbsp;·
+        <a href="manimux/policies/wall/README.md" title="WALL-OSS-1.0 鉴权流式 MessagePack API">WALL-OSS</a>&nbsp;·
         <a href="https://sii-liulab.github.io/manimux/guideline.html#poke-api" title="OpenAI 兼容法兰位姿工具调用 API">Poke-Aurora</a>&nbsp;·
-        <a href="skills/manimux-inference/references/deployment/pi05-yam.md" title="Pi0.5 与 Pi0-FAST (JAX / PyTorch)">π0.5&nbsp;/&nbsp;FAST</a>&nbsp;·
-        <a href="skills/manimux-inference/references/deployment/molmoact2-yam.md" title="支持原生 CUDA Graph 重放的 MolmoAct2">MolmoAct2</a>&nbsp;·
-        <a href="skills/manimux-inference/references/deployment/internw0-yam.md" title="带回合记忆的 InternW0-Delta 视频动作 DiT">InternW0</a>&nbsp;·
-        <a href="skills/manimux-inference/references/deployment/openwam-yam.md" title="OpenWAM 与 FastWAM 世界动作模型">OpenWAM</a>&nbsp;·
-        <a href="skills/manimux-inference/references/deployment/xiaomi-xr1-yam.md" title="Xiaomi Robotics 1">XR-1</a>&nbsp;·
-        <a href="skills/manimux-inference/references/deployment/lingbot-vla2-yam.md" title="LingBot-VLA2">LingBot</a>&nbsp;·
-        <a href="skills/manimux-inference/references/deployment/gr00t-yam.md" title="NVIDIA GR00T N1.7">GR00T</a>
+        <a href="manimux/configs/policy/pi05/yam/README.md#pi05--yam-deployment" title="Pi0.5 与 Pi0-FAST (JAX / PyTorch)">π0.5&nbsp;/&nbsp;FAST</a>&nbsp;·
+        <a href="manimux/configs/policy/molmoact2/README.md" title="支持原生 CUDA Graph 重放的 MolmoAct2">MolmoAct2</a>&nbsp;·
+        <a href="manimux/configs/policy/internw0/README.md" title="带回合记忆的 InternW0-Delta 视频动作 DiT">InternW0</a>&nbsp;·
+        <a href="manimux/configs/policy/openwam/README.md" title="OpenWAM 与 FastWAM 世界动作模型">OpenWAM</a>&nbsp;·
+        <a href="manimux/configs/policy/xiaomi-xr1/yam/README.md" title="Xiaomi Robotics 1">XR-1</a>&nbsp;·
+        <a href="manimux/configs/policy/lingbot-vla2/README.md" title="LingBot-VLA2">LingBot</a>&nbsp;·
+        <a href="manimux/configs/policy/groot/README.md" title="NVIDIA GR00T N1.7">GR00T</a>
       </td>
       <td>
         <strong>调度与条件续写</strong><br>
@@ -165,11 +165,11 @@ uv run --locked --no-dev manimux run --config-list manimux/configs/lists/example
       </td>
       <td>
         <strong>推理服务后端</strong><br>
-        <a href="skills/manimux-inference/references/deployment/xpolicylab.md" title="独立环境隔离的 VLA/WAM 策略服务">XPolicyLab</a>&nbsp;·
+        <a href="manimux/policies/xpolicylab/README.md#xpolicylab-integration-guide" title="独立环境隔离的 VLA/WAM 策略服务">XPolicyLab</a>&nbsp;·
         <a href="https://sii-liulab.github.io/manimux/guideline.html#agent-integrations" title="本地 OpenAI 兼容 RUA 规划器推理">vLLM</a>&nbsp;·
-        <a href="skills/manimux-inference/references/deployment/ora-yam.md" title="Ora BF16/FP8/NVFP4 高吞吐服务 + DFlash2 投机解码">SGLang</a>&nbsp;·
-        <a href="skills/manimux-inference/references/deployment/ora-yam.md" title="Ora 低延迟推理后端">TRT-LLM</a>&nbsp;·
-        <a href="skills/manimux-inference/references/deployment/starvla-offline.md" title="QwenFast (FAST) / OFT / GR00T / PI 服务">StarVLA</a>&nbsp;·
+        <a href="manimux/policies/ora/README.md" title="Ora BF16/FP8/NVFP4 高吞吐服务 + DFlash2 投机解码">SGLang</a>&nbsp;·
+        <a href="manimux/policies/ora/README.md" title="Ora 低延迟推理后端">TRT-LLM</a>&nbsp;·
+        <a href="manimux/policies/starvla/README.md" title="QwenFast (FAST) / OFT / GR00T / PI 服务">StarVLA</a>&nbsp;·
         <a href="https://sii-liulab.github.io/manimux/guideline.html#smolvla-worker" title="SmolVLA 进程托管与 LeRobotDataset v3 导出">LeRobot</a>
       </td>
       <td>
@@ -190,8 +190,8 @@ uv run --locked --no-dev manimux run --config-list manimux/configs/lists/example
       </td>
       <td>
         <strong>全模态与智能体</strong><br>
-        <a href="skills/manimux-inference/references/deployment/ora-yam.md" title="9B 实时全模态动作模型 (1M 上下文)，通过 SGLang / TRT-LLM 部署">Ora</a>&nbsp;·
-        <a href="skills/manimux-inference/references/deployment/fast-rua-yam.md" title="通过本地 vLLM 实时推理的 Robot-Use Agent">Fast-RUA</a>&nbsp;·
+        <a href="manimux/policies/ora/README.md" title="9B 实时全模态动作模型 (1M 上下文)，通过 SGLang / TRT-LLM 部署">Ora</a>&nbsp;·
+        <a href="manimux/agents/fast_rua/README.md" title="通过本地 vLLM 实时推理的 Robot-Use Agent">Fast-RUA</a>&nbsp;·
         <a href="https://sii-liulab.github.io/manimux/guideline.html#agent-integrations" title="具身递归智能体框架 (支持 vLLM / Codex / Claude Code)">RPent</a>
       </td>
       <td>
@@ -214,9 +214,9 @@ ManiMux 将模型服务与机器人控制完全解耦：模型框架负责推理
 ![ManiMux architecture](assets/architecture/manimux-architecture.gif)
 
 - **启动能力握手：** 连接真机前自动校验后端声明的 `sampling_modes`（含 [Train-Time RTC 前缀修复](https://sii-liulab.github.io/manimux/guideline.html#train-time-rtc) 与去噪轨迹支持），不兼容配置直接拦截。
-- **对比推理方法**时，用 `uv run manimux matrix --help` 查看如何从同一份实验配置生成并校验多种推理方法的 YAML，详见[示例](skills/manimux-inference/references/inference-matrix.md#selecting-configurations)。
+- **对比推理方法**时，用 `uv run manimux matrix --help` 查看如何从同一份实验配置生成并校验多种推理方法的 YAML，详见[示例](manimux/configs/inference/README.md#selecting-configurations)。
 - **暂停与 IK 解码：** [AAC](https://sii-liulab.github.io/manimux/guideline.html#aac) 需使用 `inline` 解码；AAC、AutoHorizon、ACT 与 PAINT 暂停时会丢弃旧计划。
-- 参考：[扩展协议](skills/manimux-development/references/README.md) · [静态架构图](assets/architecture/manimux-architecture.png) · [算法组合规则](https://sii-liulab.github.io/manimux/guideline.html#optional-algorithm-composition)。
+- 参考：[扩展协议](manimux/README.md#integrate-with-manimux) · [静态架构图](assets/architecture/manimux-architecture.png) · [算法组合规则](https://sii-liulab.github.io/manimux/guideline.html#optional-algorithm-composition)。
 
 </details>
 

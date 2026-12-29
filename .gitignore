@@ -34,7 +34,7 @@
 .pytest_cache/
 .ruff_cache/
 .venv/
-# Local Python environments; setup instructions live in the station skill references.
+# Local Python environments; setup instructions live in the deployment README.
 /envs/
 *.egg-info/
 data/
@@ -106,7 +106,7 @@ logs/
 /site/
 /.venv-docs/
 
-# Local historical documentation. Maintain guideline.html and skill references instead.
+# Local historical documentation. Maintain guideline.html and component READMEs instead.
 /docs/
 
 # Private study decisions and results; preserve the local file.
@@ -141,7 +141,7 @@ logs/
 /manimux/configs/embodiment/robot/tianji_control_live.yaml
 /manimux/configs/embodiment/sensor/cameras/realsense_gemini_5_views.yaml
 /manimux/configs/tasks/stack_blocks_small.yaml
-/skills/manimux-experiments/references/dp-chunk-overlap.md
+/skills/**/dp-chunk-overlap.md
 # Station display overrides for `robogui.dashboard --config`; only example-* ships.
 /manimux/configs/robogui/*
 !/manimux/configs/robogui/README.md

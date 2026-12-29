@@ -26,7 +26,7 @@ the generic policy service with the list and no `--experiment-id`. The next
 Prepare loads the selected recipe; Serial/RTC for the same recipe reuse its child.
 Linux and one model environment compatible with all selected recipes are required.
 The catalog never reconnects different robot/camera hardware. See the
-[Flexiv model-selection runbook](../../skills/manimux-inference/references/deployment/pi05-flexiv.md#joint--ee-and-serial--rtc-config-list).
+[Flexiv model-selection runbook](../configs/policy/pi05/flexiv/README.md#installation-workflow).
 
 Camera-only component recipes use the advanced `--camera-config` flag. Camera
 `--config` always means a full runtime config. The old `--experiment` spelling is

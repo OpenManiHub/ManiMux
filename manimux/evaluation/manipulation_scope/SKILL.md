@@ -38,7 +38,7 @@ Reuse a calibration only when its camera pose and frame convention match. If geo
 exists but the model API does not expose it, route that gap to development rather than
 asking the user to remeasure. Never connect a robot to obtain a figure's missing inputs
 without explicit authorization. If model integration is required, follow the shared
-[protocol and exception gate](../../../.agents/skills/manimux-development/references/policies.md#mandatory-shared-contract-for-every-model-and-backend).
+[protocol and exception gate](../../policies/README.md#mandatory-shared-contract-for-every-model-and-backend).
 
 The teleop/ABC readers and YAM examples below describe current supported data formats,
 not universal conventions for other embodiments or datasets. Verify the event threshold,
