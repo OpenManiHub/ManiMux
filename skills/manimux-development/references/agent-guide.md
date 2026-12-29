@@ -13,7 +13,7 @@ or motion. For service changes, follow the
 ## Documentation ownership
 
 Production code implements reusable behavior and experiment recording. Keep temporary
-debugging, test fixtures and one-off integration reports in tests/validation scripts.
+debugging, test fixtures and one-off integration reports in the ignored local `tests/` workspace.
 Do not remove recorded observations, raw predictions, rejected responses, timing or
 evaluation data merely because they help diagnosis: they are experiment functionality
 when used for reproducibility, analysis or operator feedback. Trace consumers before

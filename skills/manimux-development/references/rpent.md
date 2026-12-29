@@ -304,23 +304,11 @@ hook before claiming malformed-wire qualification.
 
 ## Acceptance and migration
 
-Run the actual Toolkit through move_to -> execute_policy -> set_gripper ->
-move_delta using the public offline probe. It accepts only the demonstrably
-synthetic robot and no physical sensors:
-
-```bash
-python -m tests.validation.rpent_offline_probe \
-  --config manimux/configs/agents/rpent.yaml \
-  --output data/acceptance/rpent-unified-<new-run>
-python -m tests.validation.rpent_finish_probe \
-  --output data/acceptance/rpent-finish-<new-run>
-python -m pytest tests/unit/test_rpent_unified.py tests/unit/test_policy_dispatch.py \
-  tests/unit/test_rpent_agent.py tests/unit/test_rpent_native.py \
-  tests/unit/test_franka_bridge.py
-```
-
-The finish probe injects RoboGUI Finish and planner `/finish` during in-flight motion
-and VLA calls and requires zero robot commands afterwards. Local tests remain ignored. Cover cross-tool contention/idempotency, pause, deadline,
+Exercise `move_to`, `execute_policy`, `set_gripper` and `move_delta` through
+the actual Toolkit with a synthetic robot, synthetic observations and a
+disconnected command sink. Inject RoboGUI Finish and planner `/finish` during
+in-flight motion and VLA calls. Require zero robot commands afterwards.
+Cover cross-tool contention/idempotency, pause, deadline,
 cancel during planning, no measured arrival, malformed-response persistence,
 out-of-range grippers, recording and ordinary non-agent runtime regressions.
 Software checks are not physical qualification. Before operator handoff, use

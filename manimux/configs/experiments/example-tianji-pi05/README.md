@@ -41,12 +41,8 @@ variant that sets both to `true`, only after the read-only checks below.
 envs/tianji/.venv/bin/manimux inspect --summary --config manimux/configs/experiments/example-tianji-pi05/pack_plate/serial.yaml --local manimux/configs/local/station.yaml
 ```
 
-4. Stream the real joint and gripper state with nothing enabled, and compare it with the
-   digital twin (`--robogui` publishes to a running RoboGUI):
-
-```bash
-envs/tianji/.venv/bin/python tests/validation/tianji_dry_run.py --config manimux/configs/experiments/example-tianji-pi05/pack_plate/serial.yaml --local manimux/configs/local/station.yaml --seconds 10
-```
+4. With operator authorization, compare read-only joint and gripper feedback
+   with the digital twin. Keep actuators disabled throughout this check.
 
 ## Run one method
 

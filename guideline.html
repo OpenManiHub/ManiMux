@@ -428,17 +428,17 @@ uv run manimux up \
       <tr>
         <td><strong>Dream-1</strong><br><code>dream_api</code></td>
         <td><code>DREAM_API_KEY</code><br><code>pip install -e '.[dream]'</code></td>
-        <td>3 RGB views → 48-row bimanual YAM joint chunks at 30 Hz (<a href="manimux/configs/experiments/example-yam-dream1/README.md">example-yam-dream1</a>).<br>Probe: <code>python -m tests.validation.dream_api_probe --config …</code></td>
+        <td>3 RGB views → 48-row bimanual YAM joint chunks at 30 Hz (<a href="manimux/configs/experiments/example-yam-dream1/README.md">example-yam-dream1</a>).</td>
       </tr>
       <tr>
         <td><strong id="poke-api">Poke-Aurora</strong><br><code>poke_api</code></td>
         <td><code>PLATFORM_API_KEY</code><br>Stdlib HTTPS</td>
-        <td>OpenAI-compatible <code>/chat/completions</code> → 40-row calibrated flange poses at 30 Hz (<code>example-yam-poke/serial.yaml</code>; configure <code>model_from_base</code>, <code>flange_from_tcp</code>, <code>flange_from_model_tool</code>).<br>Probe: <code>python -m tests.validation.poke_api_probe --config …</code></td>
+        <td>OpenAI-compatible <code>/chat/completions</code> → 40-row calibrated flange poses at 30 Hz (<code>example-yam-poke/serial.yaml</code>; configure <code>model_from_base</code>, <code>flange_from_tcp</code>, <code>flange_from_model_tool</code>).</td>
       </tr>
       <tr>
         <td><strong id="wall-api">WALL-OSS / WALL-X</strong><br><code>wall_api</code></td>
         <td><code>WALLX_API_KEY</code><br><code>pip install -e '.[wall]'</code></td>
-        <td>Authenticated binary MessagePack over <code>wss://</code> → 32-row YAM flange poses at 33.7 ms/row (<a href="skills/manimux-inference/references/deployment/wall-yam.md">WALL YAM runbook</a>; requires verified per-arm <code>model_frames</code>).<br>Probe: <code>python -m tests.validation.wall_api_probe --config …</code></td>
+        <td>Authenticated binary MessagePack over <code>wss://</code> → 32-row YAM flange poses at 33.7 ms/row (<a href="skills/manimux-inference/references/deployment/wall-yam.md">WALL YAM runbook</a>; requires verified per-arm <code>model_frames</code>).</td>
       </tr>
     </tbody>
   </table>
@@ -466,10 +466,8 @@ python -m manimux run --config manimux/configs/experiments/example-franka/_base_
 
   <h3 id="flexiv-launch">Flexiv Rizon 4s &amp; OmniGripper (Dual-Arm)</h3>
   <p>Supports dual 7-DoF Flexiv Rizon 4s arms over RDK (50–100 Hz NRT joint position or joint impedance) paired with USB2CAN <strong id="flexiv-omnigripper">OmniGrippers</strong> (<code>flexiv_omnigripper</code> preset, 8-D per arm: 7 joints + normalized opening). Copy <code>manimux/configs/local/flexiv_omnigripper_example.yaml</code> to bind arm serials and CAN ports (<a href="manimux/embodiments/robot/flexiv/README.md">Flexiv assembly guide</a>).</p>
-  <pre><code class="language-bash"># Offline &amp; read-only hardware checks:
-python tests/validation/flexiv_offline.py --config manimux/configs/experiments/example-flexiv/flexiv_joint.yaml
-python tests/validation/flexiv_readonly_probe.py --config manimux/configs/experiments/example-flexiv/flexiv_joint.yaml --local &lt;station.yaml&gt; --seconds 5
-python tests/validation/omnigripper_readonly.py --config manimux/configs/experiments/example-flexiv/flexiv_omnigripper_readonly.yaml --local &lt;station.yaml&gt;</code></pre>
+  <pre><code class="language-bash"># Resolve the example configuration without connecting hardware
+uv run manimux inspect --summary --config manimux/configs/experiments/example-flexiv/flexiv_joint.yaml --local manimux/configs/local/flexiv_omnigripper_example.yaml</code></pre>
 
   <h4 id="pi05-flexiv">Pi05 on Flexiv + OmniGripper</h4>
   <ul>
@@ -478,9 +476,7 @@ python tests/validation/omnigripper_readonly.py --config manimux/configs/experim
   </ul>
 
   <h3 id="realman-rm65-example">RealMan RM65-6FB (6-DoF Arm Example)</h3>
-  <p>Provides 6-joint state reading and single point-to-point joint target dispatch (<a href="manimux/embodiments/arm/realman/README.md">RealMan README</a>):</p>
-  <pre><code class="language-bash">uv run python -m tests.validation.realman_rm65_probe
-uv run python -m tests.validation.realman_rm65_probe --local manimux/configs/local/station.yaml --read-state</code></pre>
+  <p>Provides 6-joint state reading and single point-to-point joint target dispatch (<a href="manimux/embodiments/arm/realman/README.md">RealMan README</a>).</p>
 </section>
 
 <!-- ====================================================================== -->
@@ -521,7 +517,7 @@ third_party/RPent/.venv/bin/manimux-rpent run --config manimux/configs/agents/rp
   </table>
 
   <h3 id="rpent-validation">Offline Verification</h3>
-  <pre><code class="language-bash">python -m tests.validation.rpent_offline_probe --config manimux/configs/agents/rpent.yaml --output data/acceptance/rpent-check</code></pre>
+  <p>Use synthetic inputs and a disconnected command sink to verify tool execution and cancellation. See the <a href="skills/manimux-development/references/rpent.md#acceptance-and-migration">RPent acceptance criteria</a>.</p>
 </section>
 
 <!-- ====================================================================== -->
@@ -618,9 +614,6 @@ third_party/RPent/.venv/bin/manimux-rpent run --config manimux/configs/agents/rp
     <li><strong id="sigmoid-handoff">Sigmoid Handoff (<code>inference.handoff: sigmoid_smooth</code>):</strong> Smooth 4-row S-curve transition (<code>1 / (1 + exp((W/2 - t)/sigma))</code>) for Serial, Async, or RTC with <code>blend_policy_steps: 0</code>.</li>
     <li><strong id="position-lead">Joint Position Lead (<code>executor/position_lead.yaml</code>):</strong> Optional filtered velocity feedforward (<code>lead_ms</code>, <code>velocity_filter_tau_ms</code>, <code>max_offset_deg</code>) compensating repeatable controller tracking lag on complete joint chunks.</li>
   </ul>
-  <pre><code class="language-bash"># Hardware-free synthetic verification of Retimed RTC, Sigmoid handoff &amp; Position Lead:
-uv run python -m tests.validation.retimed_rtc_probe</code></pre>
-
   <h3 id="step-ik">Chunk IK vs Step IK</h3>
   <table>
     <thead><tr><th>Mode (<code>execution.ik.mode</code>)</th><th>When IK Runs</th><th>Compatibility</th></tr></thead>
@@ -768,7 +761,7 @@ policy_server:
   action_start_mode: first_step_when_ready</code></pre>
   <ul>
     <li>Requires a backend advertising <code>return_denoise_trace: true</code> (enabled in <code>example-yam-pi05/put_bottles/chunktrust_ahs.yaml</code> and MolmoAct2 H30 trace recipes), <code>Direct</code> execution, and <code>inline</code> joint decoding.</li>
-    <li><code>chunktrust_ahs_rtc</code> enforces the combined RTC + raw-trace capability gate at startup. Offline probes: <code>tests/validation/chunktrust_{backend,edge,wire}_probe.py</code>.</li>
+    <li><code>chunktrust_ahs_rtc</code> enforces the combined RTC + raw-trace capability gate at startup.</li>
   </ul>
 </section>
 

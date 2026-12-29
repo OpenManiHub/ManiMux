@@ -82,23 +82,16 @@ stats, weight index, and every shard referenced by the index are present.
 ## 4. Model service and offline forward pass
 
 This model has approximately `36B` parameters and its public repository is approximately `143 GB`. The official code also rejects production
-CUDA runtimes on non-H100 GPUs, so the current RTX 4090 cannot run an official forward pass with this checkpoint. The following
-commands should be run by an operator only on a machine meeting the official ABI and hardware requirements above.
-
-Terminal 1:
+CUDA runtimes on non-H100 GPUs, so the current RTX 4090 cannot run an official forward pass with this checkpoint. Only an operator on a machine meeting the official ABI and hardware requirements above should start the model service.
 
 ```bash
 bash third_party/XPolicyLab/policy/Isaac_05/setup_eval_policy_server.sh \
   manimux/configs/policy/isaac05/libero/base.yaml
 ```
 
-Terminal 2:
-
-```bash
-envs/isaac-0.5/.venv/bin/python tests/validation/isaac05_forward_probe.py \
-  --server ws://127.0.0.1:8504 \
-  --instruction "Pick up the object."
-```
+For a forward check, use the synthetic LIBERO client from the
+[validation archive](https://github.com/OpenManiHub/ManiMux/blob/bfd096f5f6dc629b6743086a711a1932cbe53e48/scripts/validation/snapshots/README.md)
+against the operator's model service at `ws://127.0.0.1:8504`.
 
 Acceptance requires a finite `8 x 7` action chunk. The probe uses synthetic LIBERO-shaped inputs,
 so it proves only one forward pass through the official model and XPolicy wire protocol, not simulation success or

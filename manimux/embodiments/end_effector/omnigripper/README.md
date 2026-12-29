@@ -222,13 +222,11 @@ probe output are evidence of read-only feedback, not task success.
 
 ```bash
 python -m pip install -e '.[omnigripper]'
-python tests/validation/omnigripper_readonly.py \
-  --config manimux/configs/experiments/example-flexiv/flexiv_omnigripper_readonly.yaml \
-  --local <station.yaml>
 ```
 
-The probe constructs the assembly but connects only the grippers; it refuses an
-executing experiment. It does not connect arms, start services or verify motion.
+For an authorized read-only check, use the gripper serials and CAN ports
+from the deployment station. Keep execution disabled, connect only the
+grippers and confirm disabled feedback. Leave the arms disconnected.
 
 ### Isolated motion check, 2026-10-28
 
@@ -289,13 +287,6 @@ The current station's two adapters passed concurrent 100 Hz read-only polling
 for five seconds, 501 samples per tool. Expected SN 0/1 and CAN-rate code 4
 matched, both statuses stayed disabled (0), and temperatures were 27–30 C.
 No motor-enable, MIT target, Home or arm connection was issued by this check.
-Repeat using the same experiment/station as deployment:
-
-```bash
-envs/flexiv/.venv/bin/python tests/validation/omnigripper_readonly.py \
-  --config .local/flexiv/pi05_stack_cube.yaml --duration 5 --hz 100 \
-  --output .local/flexiv/pi05_gripper_readonly_result.json
-```
 
 The source controller and actual encoded MIT bytes pass free-travel,
 blocked-jaw, reversal and randomized-disturbance tests. Real force-position
