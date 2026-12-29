@@ -452,8 +452,8 @@ an algorithm setting alone does not implement the model's sampling hooks.
 Use the [configuration guide](../../../guideline.html#retimed-rtc) and the
 `example-tianji-pi05/pack_plate` variants. Keep all three features opt-in. The
 existing RTC recipe remains the baseline. Verify ordinary joint execution and
-late-response recovery with `python -m tests.validation.retimed_rtc_probe`.
-This probe uses a virtual clock, a synthetic single arm and a local command sink.
+late-response recovery with a virtual clock, a synthetic single arm and a
+disconnected command sink.
 
 - Preserve checkpoint identity with `native_action_interval`. Use the playback
   interval for decoding and scheduling. In `kinematics/retiming.py` share TCP knots

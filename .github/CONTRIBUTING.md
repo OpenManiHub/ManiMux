@@ -32,7 +32,7 @@ RoboGUI work, examples and documentation.
 
 4. Describe what you verified and how (commands and results), and state what still needs
    hardware or a checkpoint. Keep regression tests in the ignored local `tests/` workspace.
-   Only reusable public probes and fixtures belong in `tests/validation/`.
+   The experiment branch holds [archived validation tools](https://github.com/OpenManiHub/ManiMux/blob/bfd096f5f6dc629b6743086a711a1932cbe53e48/scripts/validation/snapshots/README.md).
    Report local test commands in the PR.
 5. Do not commit recordings, weights, credentials, hardware addresses or machine-specific
    absolute paths. Use `${paths.checkpoints}`-style placeholders and `--local` station

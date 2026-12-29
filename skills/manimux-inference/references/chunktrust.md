@@ -160,7 +160,7 @@ selection is rejected without advancing selector state or history.
 `robot.options.execute: false` produces validation-only feedback and does not advance
 the formal RTC consumption ledger. It is not a closed-loop substitute for successful
 command submission; the formal RTC request cadence cannot be qualified by simply
-disabling dispatch. Use the isolated preview lifecycle and public runtime/lifecycle
+disabling dispatch. Use the isolated preview lifecycle and archived runtime and lifecycle
 probes below for a complete disconnected loop. Preview advances its own validated
 target ledger and never promotes those rows into formal execution history.
 
@@ -234,25 +234,9 @@ model-environment dependencies, a checkpoint or a physical station were validate
 
 ## Public disconnected checks
 
-```bash
-git submodule update --init third_party/XPolicyLab
-uv sync --locked --extra xpolicylab --group dev
-uv run --locked --extra xpolicylab python tests/validation/chunktrust_config_probe.py
-uv run --locked --extra xpolicylab python tests/validation/chunktrust_core_probe.py \
-  --output /tmp/manimux-chunktrust-core.json
-uv run --locked --extra xpolicylab python tests/validation/chunktrust_runtime_probe.py \
-  --output /tmp/manimux-chunktrust-runtime-probe
-uv run --locked --extra xpolicylab python tests/validation/chunktrust_lifecycle_probe.py \
-  --output /tmp/manimux-chunktrust-lifecycle.json
-uv run --locked --extra xpolicylab python tests/validation/chunktrust_wire_probe.py \
-  --output /tmp/manimux-chunktrust-wire-probe
-CHUNKTRUST_BASELINE_EDGE=$(mktemp)
-git show c585eec2b4cb6534638281c969a5293c4d15cadf:manimux/runtime/edge.py > "$CHUNKTRUST_BASELINE_EDGE"
-uv run --locked --extra xpolicylab python tests/validation/chunktrust_edge_probe.py \
-  --output /tmp/manimux-chunktrust-edge-probe --baseline-edge "$CHUNKTRUST_BASELINE_EDGE"
-uv run --locked --extra xpolicylab python tests/validation/chunktrust_backend_probe.py \
-  --output /tmp/manimux-chunktrust-backend-probe
-```
+The [validation archive on the experiment branch](https://github.com/OpenManiHub/ManiMux/blob/bfd096f5f6dc629b6743086a711a1932cbe53e48/scripts/validation/snapshots/README.md)
+contains the probes, reference fixtures and restoration instructions for
+the matching runtime revision. Run only the checks relevant to the integration.
 
 The config probe exercises actual preset/experiment loading and matrix generation.
 The standalone core probe checks checked-in independent reference fixtures, all 19

@@ -136,19 +136,14 @@ metadata, sessions and sampler requests.
 
 ## Validate without hardware
 
-After the server reports that it is listening, run in the **ManiMux environment**:
-
-```bash
-python -m tests.validation.starvla_offline_probe \
-  --experiment manimux/configs/experiments/{starvla-study}/arx_pi_v3_serial.yaml \
-  --local .local/starvla/station.yaml \
-  --runtime --output .local/starvla/pi-serial.json
-```
+The [validation archive](https://github.com/OpenManiHub/ManiMux/blob/bfd096f5f6dc629b6743086a711a1932cbe53e48/scripts/validation/snapshots/README.md)
+includes the StarVLA probe and synthetic fixtures for the matching runtime.
+Use a separate ManiMux environment with those fixtures for the following checks.
 
 The probe checks identity, dimensions, reset, changed RGB, finite actions and
 adapter conversion. `--runtime` also runs the worker, scheduler, executor and
 recorder for 500 control steps. Its robot and sensor factories are restricted to
-the included offline fixtures.
+the archived offline fixtures.
 
 | Option | Effect |
 | --- | --- |
@@ -232,7 +227,6 @@ Follow the data path in this order when reviewing the integration:
 | `manimux/policies/capabilities.py` | Shared backend identity comparison for clients and runtime |
 | `manimux/policies/aac.py` | Geometry-based candidate features and selection on canonical joint chunks |
 | `manimux/policy_adapter/pose.py` | Apply explicit pose anchors and convert targets through configured offline FK/IK |
-| `tests/validation/starvla_offline_probe.py` | Exercise native serving, action conversion and optional offline runtime |
 
 For another checkpoint using an existing schema, add a matching recipe and experiment.
 For a new training schema or sampler, implement it in StarVLA first and verify its

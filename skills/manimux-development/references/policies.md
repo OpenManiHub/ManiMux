@@ -303,17 +303,11 @@ The SDK pacing default is separately 20 Hz; it is not authoritative model
 timing and ManiMux does not use its pacing. Single-frame acceptance and finite
 actions are interface evidence, not proof of task quality or continuous motion.
 Latency trimming can exhaust the horizon, even with Smooth.
-Use `tests/validation/dream_api_probe.py` for a hardware-free worker/adapter/
-executor check; it sends synthetic images and writes local evidence only.
-For recorded representative inputs, use `--recorded-observation <observation.npz>`
-with `image__<camera-name>` RGB arrays and `state__<group-name>` joint/gripper
-vectors, plus `--task-prompt "<instruction>" --calls 3 --runtime-seconds 12
---output <report.json>`. Preserve capture provenance alongside the NPZ, including
-any mismatch between image and state capture times. The actual Async runtime uses
-the real API and Smooth with a disconnected synthetic robot and saved pixels;
-timestamps are playback timestamps, not fresh camera feedback. The report includes
-accepted/rejected plans, raw response paths and a `.commands.npz` artifact for every
-would-be command. This validates the software path, not live observation freshness,
+For a disconnected check, replay representative RGB frames and joint/gripper
+states through the worker, adapter and Smooth executor with a synthetic robot.
+Preserve capture times, image/state skew, accepted and rejected plans, raw
+responses and would-be commands. Requests to the hosted API send input data
+to the provider. Replay timestamps cannot establish live sensor freshness,
 physical tracking or task success.
 
 ### WALL public API
@@ -396,11 +390,11 @@ Non-finite values and non-unit quaternions fail with row diagnostics.
 
 The template is `manimux/configs/experiments/example-yam-poke/serial.yaml`, with
 unfilled station transforms and hardware execution disabled. It is not a
-qualified real-station rollout. `tests/validation/poke_api_probe.py` uses
-recorded observations and the process worker, without creating a device driver.
-With configured transforms it checks FK, inference, IK, timeline admission and
-Smooth would-be commands. `--model-state <json>` explicitly selects an
-interface-only test and skips physical coordinate conversion; report this limit.
+qualified real-station rollout. For a disconnected check, replay recorded
+observations through the process worker without creating device drivers.
+With configured transforms, check FK, inference, IK, timeline admission and
+Smooth would-be commands. Supplying model-frame state directly skips physical
+coordinate conversion and only checks the interface.
 Inputs must carry capture provenance, especially if image/state are not simultaneous.
 
 Read `manimux/policy_adapter/base.py` and its factory in `__init__.py`.

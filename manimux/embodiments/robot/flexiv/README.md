@@ -30,8 +30,7 @@ These are provisional display placements, independent of controller frames.
 The joint and pose examples in `configs/experiments/example-flexiv/flexiv_omnigripper_*.yaml` use
 existing `JointAdapter` and `PoseAdapter`, with the same robot model for decoding,
 FK/IK and rendering. The pose template currently describes the flange reference;
-it must not be represented as a calibrated grasp TCP. `tests/validation/flexiv_offline.py`
-checks both action contracts through the loader and wire codec without hardware.
+it must not be represented as a calibrated grasp TCP.
 
 `UmiDpTianjiAdapter` is not a Flexiv adapter: its fallback geometry, warmup joints,
 differential IK and model-specific history contract cannot be copied by changing a
@@ -111,8 +110,8 @@ pose with current feedback during recovery.
 
 ```bash
 python -m manimux.robogui.dashboard --robot flexiv_omnigripper --demo
-python tests/validation/flexiv_offline.py --config manimux/configs/experiments/example-flexiv/flexiv_omnigripper_joint.yaml
-python tests/validation/flexiv_offline.py --config manimux/configs/experiments/example-flexiv/flexiv_omnigripper_pose.yaml
+uv run manimux inspect --summary --config manimux/configs/experiments/example-flexiv/flexiv_omnigripper_joint.yaml --local manimux/configs/local/flexiv_omnigripper_example.yaml
+uv run manimux inspect --summary --config manimux/configs/experiments/example-flexiv/flexiv_omnigripper_pose.yaml --local manimux/configs/local/flexiv_omnigripper_example.yaml
 ```
 
 For live read-only feedback, omit `--demo` and run `manimux run` with the
