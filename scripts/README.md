@@ -9,6 +9,7 @@ The scripts are grouped by responsibility:
 - `datasets/`: convert datasets, compute statistics, and prepare model assets.
 - `training/`: portable launchers for the existing XPolicyLab training implementations.
 - `validation/`: offline probes, configuration checks, and diagnostic audits.
+  See [validation snapshots](validation/snapshots/README.md) for checks from other runtime revisions.
 - `media/`: viewer recording and other presentation helpers.
 
 Policy launchers live in `manimux/servers/`; model implementations and the shared
