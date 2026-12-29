@@ -10,7 +10,7 @@ RoboGUI work, examples and documentation.
 - **Larger changes** (a new robot, model framework or algorithm): open an issue first so the
   owning layer can be agreed on. The [development guide](../skills/manimux-development/SKILL.md)
   describes the component protocols, and the
-  [contribution checklist](../skills/manimux-development/references/README.md#contributing)
+  [contribution checklist](../manimux/README.md#contributing)
   lists what a pull request should contain.
 
 ## Pull requests

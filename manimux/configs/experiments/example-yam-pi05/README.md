@@ -37,7 +37,7 @@ task prompt identical to the training label (`put_bottles_into_the_bin`).
 
 Initialize the pinned framework with `git submodule update --init -- third_party/XPolicyLab`
 and follow the Pi05 README in `third_party/XPolicyLab/policy/Pi_05/`.
-Verify the runtime's [video dependencies](../../../../skills/manimux-station-setup/references/environments.md#before-handoff).
+Verify the runtime's [video dependencies](../../../deployment/README.md#before-handoff).
 
 The serial example enables execution and motion on connection. Check your station,
 initial pose and motion settings before starting. Keep the physical E-stop within
@@ -75,7 +75,7 @@ For a scored study, replace all arguments starting at `--config` in
 terminals 1, 2 and 4 with `--config-list manimux/configs/lists/example-yam-pi05.yaml`.
 The list uses the default private station file. Keep the same RoboGUI command.
 
-For scored trials, save a [Top reference](../../../../skills/manimux-experiments/references/reference-images.md)
+For scored trials, save a [Top reference](../../../robogui/experiment/README.md)
 for each selected layout before **Prepare Experiment**. **Prepare Run** does not require one.
 
 Managed `manimux up` is optional for a single supported config, never for a list.

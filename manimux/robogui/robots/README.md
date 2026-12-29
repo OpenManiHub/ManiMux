@@ -9,7 +9,7 @@ per-robot Python display adapter.
 
 The `aloha/` and `piper/` presets use the same model-loading path for offline
 preview and replay. Their display placement does not define hardware calibration
-or add a robot deployment recipe. See the [ALOHA](../../../skills/manimux-station-setup/references/aloha.md)
-and [PiPER](../../../skills/manimux-station-setup/references/piper.md) asset guides.
+or add a robot deployment recipe. See the [ALOHA](../../embodiments/arm/aloha_agilex/README.md#aloha-agilex-assets)
+and [PiPER](../../embodiments/arm/piper/README.md#standard-piper-assets) asset guides.
 
-See the [display protocol](../../../skills/manimux-development/references/runtime-config.md#robogui-replay-and-recording).
+See the [display protocol](../README.md#robogui-replay-and-recording).

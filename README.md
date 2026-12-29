@@ -64,8 +64,8 @@
 
 ## 📰 News
 
-- **2026-12** — [**Ora**](skills/manimux-inference/references/deployment/ora-yam.md) (**SGLang** / **TRT-LLM** host), [**Fast-RUA**](skills/manimux-inference/references/deployment/fast-rua-yam.md) (**vLLM** local planner), [**WALL-OSS API**](skills/manimux-inference/references/deployment/wall-yam.md), [**RealMan RM65-6FB**](manimux/embodiments/arm/realman/README.md), adaptive Async/TrainRTC horizons, and **Flash UMI (`ReClock`)** ([Retimed RTC](https://sii-liulab.github.io/manimux/guideline.html#retimed-rtc) + [Sigmoid handoff](https://sii-liulab.github.io/manimux/guideline.html#sigmoid-handoff) + [joint position lead](https://sii-liulab.github.io/manimux/guideline.html#position-lead)).
-- **2026-11** — [**MolmoAct2**](skills/manimux-inference/references/deployment/molmoact2-yam.md) (CUDA Graph), [**InternW0-Delta**](skills/manimux-inference/references/deployment/internw0-yam.md), `VLASH`, dual-arm [**Flexiv Rizon 4s + OmniGripper**](skills/manimux-inference/references/deployment/pi05-flexiv.md), [**SmolVLA**](skills/manimux-inference/references/deployment/smolvla-offline.md), and [**LeRobotDataset v3** export](https://sii-liulab.github.io/manimux/guideline.html#lerobot-export).
+- **2026-12** — [**Ora**](manimux/policies/ora/README.md) (**SGLang** / **TRT-LLM** host), [**Fast-RUA**](manimux/agents/fast_rua/README.md) (**vLLM** local planner), [**WALL-OSS API**](manimux/policies/wall/README.md), [**RealMan RM65-6FB**](manimux/embodiments/arm/realman/README.md), adaptive Async/TrainRTC horizons, and **Flash UMI (`ReClock`)** ([Retimed RTC](https://sii-liulab.github.io/manimux/guideline.html#retimed-rtc) + [Sigmoid handoff](https://sii-liulab.github.io/manimux/guideline.html#sigmoid-handoff) + [joint position lead](https://sii-liulab.github.io/manimux/guideline.html#position-lead)).
+- **2026-11** — [**MolmoAct2**](manimux/configs/policy/molmoact2/README.md) (CUDA Graph), [**InternW0-Delta**](manimux/configs/policy/internw0/README.md), `VLASH`, dual-arm [**Flexiv Rizon 4s + OmniGripper**](manimux/configs/policy/pi05/flexiv/README.md), [**SmolVLA**](manimux/policies/lerobot/README.md), and [**LeRobotDataset v3** export](https://sii-liulab.github.io/manimux/guideline.html#lerobot-export).
 - **2026-10** — [**ChunkTrust AHS**](https://sii-liulab.github.io/manimux/guideline.html#chunktrust), [**Poke-Aurora**](https://sii-liulab.github.io/manimux/guideline.html#poke-api) & [**Dream-1**](manimux/configs/experiments/example-yam-dream1/README.md) Cloud APIs, [**Franka FR3 + Robotiq**](https://sii-liulab.github.io/manimux/guideline.html#franka-deployment), and [**RPent**](https://sii-liulab.github.io/manimux/guideline.html#agent-integrations) physical agents (local **vLLM** / **Fast-RUA**, Codex, Claude Code).
 
 ---
@@ -114,7 +114,7 @@ Open [RoboGUI](http://127.0.0.1:8086/). Camera panes stay on **Waiting** because
 
 ## 🧩 Ecosystem
 
-<sub>Hover over any item for details · Full catalog &amp; compatibility: <a href="https://sii-liulab.github.io/manimux/guideline.html#support">Support &amp; Sampling Matrix</a> · <a href="skills/manimux-inference/references/deployment/xpolicylab.md">XPolicyLab Recipes</a> (<a href="https://github.com/Cuzyoung/XPolicyLab/blob/cb32f9f66a70acfe322e8477c8c345d11a354377/README.md">Upstream Zoo</a>) · <code>*</code> experimental hardware.</sub>
+<sub>Hover over any item for details · Full catalog &amp; compatibility: <a href="https://sii-liulab.github.io/manimux/guideline.html#support">Support &amp; Sampling Matrix</a> · <a href="manimux/configs/policy/README.md#deployment-guides">Deployment guides</a> · <a href="manimux/policies/xpolicylab/README.md#xpolicylab-integration-guide">XPolicyLab Recipes</a> (<a href="https://github.com/Cuzyoung/XPolicyLab/blob/cb32f9f66a70acfe322e8477c8c345d11a354377/README.md">Upstream Zoo</a>) · <code>*</code> experimental hardware.</sub>
 
 <table>
   <thead>
@@ -140,15 +140,15 @@ Open [RoboGUI](http://127.0.0.1:8086/). Camera panes stay on **Waiting** because
       <td>
         <strong>Cloud APIs &amp; Featured VLAs</strong><br>
         <a id="dream-1-hosted-inference"></a><a href="manimux/configs/experiments/example-yam-dream1/README.md" title="Zero-GPU 30 Hz bimanual YAM joint API">Dream-1</a>&nbsp;·
-        <a href="skills/manimux-inference/references/deployment/wall-yam.md" title="Zero-GPU WALL-OSS-1.0 streaming MessagePack API">WALL-OSS</a>&nbsp;·
+        <a href="manimux/policies/wall/README.md" title="Zero-GPU WALL-OSS-1.0 streaming MessagePack API">WALL-OSS</a>&nbsp;·
         <a href="https://sii-liulab.github.io/manimux/guideline.html#poke-api" title="Zero-GPU OpenAI-compatible flange-pose VLA API">Poke-Aurora</a>&nbsp;·
-        <a href="skills/manimux-inference/references/deployment/pi05-yam.md" title="Pi0.5 &amp; Pi0-FAST (JAX / PyTorch)">π0.5&nbsp;/&nbsp;FAST</a>&nbsp;·
-        <a href="skills/manimux-inference/references/deployment/molmoact2-yam.md" title="MolmoAct2 with native CUDA Graph replay">MolmoAct2</a>&nbsp;·
-        <a href="skills/manimux-inference/references/deployment/internw0-yam.md" title="InternW0-Delta video+action DiT with episode memory">InternW0</a>&nbsp;·
-        <a href="skills/manimux-inference/references/deployment/openwam-yam.md" title="OpenWAM &amp; FastWAM world-action models">OpenWAM</a>&nbsp;·
-        <a href="skills/manimux-inference/references/deployment/xiaomi-xr1-yam.md" title="Xiaomi Robotics 1">XR-1</a>&nbsp;·
-        <a href="skills/manimux-inference/references/deployment/lingbot-vla2-yam.md" title="LingBot-VLA2">LingBot</a>&nbsp;·
-        <a href="skills/manimux-inference/references/deployment/gr00t-yam.md" title="NVIDIA GR00T N1.7">GR00T</a>
+        <a href="manimux/configs/policy/pi05/yam/README.md#pi05--yam-deployment" title="Pi0.5 &amp; Pi0-FAST (JAX / PyTorch)">π0.5&nbsp;/&nbsp;FAST</a>&nbsp;·
+        <a href="manimux/configs/policy/molmoact2/README.md" title="MolmoAct2 with native CUDA Graph replay">MolmoAct2</a>&nbsp;·
+        <a href="manimux/configs/policy/internw0/README.md" title="InternW0-Delta video+action DiT with episode memory">InternW0</a>&nbsp;·
+        <a href="manimux/configs/policy/openwam/README.md" title="OpenWAM &amp; FastWAM world-action models">OpenWAM</a>&nbsp;·
+        <a href="manimux/configs/policy/xiaomi-xr1/yam/README.md" title="Xiaomi Robotics 1">XR-1</a>&nbsp;·
+        <a href="manimux/configs/policy/lingbot-vla2/README.md" title="LingBot-VLA2">LingBot</a>&nbsp;·
+        <a href="manimux/configs/policy/groot/README.md" title="NVIDIA GR00T N1.7">GR00T</a>
       </td>
       <td>
         <strong>Scheduling &amp; Continuation</strong><br>
@@ -171,11 +171,11 @@ Open [RoboGUI](http://127.0.0.1:8086/). Camera panes stay on **Waiting** because
       </td>
       <td>
         <strong>Serving Backends</strong><br>
-        <a href="skills/manimux-inference/references/deployment/xpolicylab.md" title="Isolated VLA/WAM policy serving over MessagePack/WebSocket">XPolicyLab</a>&nbsp;·
+        <a href="manimux/policies/xpolicylab/README.md#xpolicylab-integration-guide" title="Isolated VLA/WAM policy serving over MessagePack/WebSocket">XPolicyLab</a>&nbsp;·
         <a href="https://sii-liulab.github.io/manimux/guideline.html#agent-integrations" title="Local OpenAI-compatible RUA planners">vLLM</a>&nbsp;·
-        <a href="skills/manimux-inference/references/deployment/ora-yam.md" title="Ora BF16/FP8/NVFP4 serving with DFlash2 speculative decoding">SGLang</a>&nbsp;·
-        <a href="skills/manimux-inference/references/deployment/ora-yam.md" title="Low-latency Ora action serving">TRT-LLM</a>&nbsp;·
-        <a href="skills/manimux-inference/references/deployment/starvla-offline.md" title="QwenFast (FAST) / OFT / GR00T / PI server">StarVLA</a>&nbsp;·
+        <a href="manimux/policies/ora/README.md" title="Ora BF16/FP8/NVFP4 serving with DFlash2 speculative decoding">SGLang</a>&nbsp;·
+        <a href="manimux/policies/ora/README.md" title="Low-latency Ora action serving">TRT-LLM</a>&nbsp;·
+        <a href="manimux/policies/starvla/README.md" title="QwenFast (FAST) / OFT / GR00T / PI server">StarVLA</a>&nbsp;·
         <a href="https://sii-liulab.github.io/manimux/guideline.html#smolvla-worker" title="Supervised SmolVLA worker &amp; LeRobotDataset v3 export">LeRobot</a>
       </td>
       <td>
@@ -196,8 +196,8 @@ Open [RoboGUI](http://127.0.0.1:8086/). Camera panes stay on **Waiting** because
       </td>
       <td>
         <strong>Omni-Action &amp; Agents</strong><br>
-        <a href="skills/manimux-inference/references/deployment/ora-yam.md" title="9B Realtime Omni Action Model (1M context) served via SGLang / TRT-LLM">Ora</a>&nbsp;·
-        <a href="skills/manimux-inference/references/deployment/fast-rua-yam.md" title="Real-time Robot-Use Agent served locally via vLLM">Fast-RUA</a>&nbsp;·
+        <a href="manimux/policies/ora/README.md" title="9B Realtime Omni Action Model (1M context) served via SGLang / TRT-LLM">Ora</a>&nbsp;·
+        <a href="manimux/agents/fast_rua/README.md" title="Real-time Robot-Use Agent served locally via vLLM">Fast-RUA</a>&nbsp;·
         <a href="https://sii-liulab.github.io/manimux/guideline.html#agent-integrations" title="Recursive Physical Agent harness (vLLM / Codex / Claude Code)">RPent</a>
       </td>
       <td>
@@ -220,9 +220,9 @@ ManiMux decouples model/agent serving from hardware control: frameworks own infe
 ![ManiMux architecture](assets/architecture/manimux-architecture.gif)
 
 - **Capability checks:** Startup `HELLO` handshakes verify supported `sampling_modes` (including [Train-Time RTC prefix repair](https://sii-liulab.github.io/manimux/guideline.html#train-time-rtc) and denoising traces) before connecting hardware.
-- **Compare inference methods** with `uv run manimux matrix`. Run it with `--help` to see the available methods and options. See the [example](skills/manimux-inference/references/inference-matrix.md#selecting-configurations).
+- **Compare inference methods** with `uv run manimux matrix`. Run it with `--help` to see the available methods and options. See the [example](manimux/configs/inference/README.md#selecting-configurations).
 - **Pause & IK timing:** [AAC](https://sii-liulab.github.io/manimux/guideline.html#aac) requires `inline` decoding; AAC, AutoHorizon, ACT, and PAINT discard pending plans on Pause.
-- References: [Extension Protocols](skills/manimux-development/references/README.md) · [Static Diagram](assets/architecture/manimux-architecture.png) · [Algorithm Compositions](https://sii-liulab.github.io/manimux/guideline.html#optional-algorithm-composition).
+- References: [Extension Protocols](manimux/README.md#integrate-with-manimux) · [Static Diagram](assets/architecture/manimux-architecture.png) · [Algorithm Compositions](https://sii-liulab.github.io/manimux/guideline.html#optional-algorithm-composition).
 
 </details>
 

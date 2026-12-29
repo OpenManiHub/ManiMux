@@ -1,0 +1,169 @@
+# Tianji differential IK
+
+UMI/Tianji now selects `policy.adapter.ik_backend: analytic | diff`. The default
+remains `analytic`: its SDK solution, FK tolerances, 1.8-degree branch check,
+joint-limit margins and J6/J7 check are unchanged. The optional `diff` backend
+is implemented in `manimux/kinematics/tianji_diff.py`, using the existing
+`TianjiKinematics` DH chain, flange FK, tool transform and joint limits.
+
+The port follows `SII-LiuLab/tianji-control` revision
+`1e7dfdbc94c62f87501d6485b8c0e43ce6dbf513`, specifically `algos/diff_ik.py`,
+`algos/kinematics.py` and `JointLimitAvoidance` in `algos/nullspace.py`.
+The position-lag guard follows CalibWrist `deploy/tianji/ik_guard.py` and
+`real_run.py` at `f17a62a2ab77207de54fdca73dc8ff4d76f87cdb`.
+Production code imports neither checkout. OSQP, NumPy and SciPy are sufficient;
+this backend loads no torch, robot connection or vendor IK library.
+
+## Configuration
+
+Install the runtime extra (the model environment does not need it):
+
+```bash
+uv pip install --python .venv/bin/python -e '.[xpolicylab,tianji-diff-ik]'
+```
+
+Use the same checkpoint binder as the analytic path:
+
+```bash
+envs/umi_dp/.venv/bin/python manimux/servers/umi_dp.py \
+  --experiment manimux/configs/experiments/{umi-dp-study}/pass_ball/tianji_taccap_umi_dp_diff.yaml \
+  --checkpoint /path/to/trusted/pass_ball.ckpt \
+  --bind-runtime-config data/experiments/pass-ball-diff.yaml
+```
+
+A differential-IK experiment (station-local; build it like the [example study](../configs/lists/example-yam-pi05.yaml)) references the shared embodiment profile:
+
+```yaml
+policy:
+  adapter:
+    ik_backend: diff
+    diff_ik:
+      config: ../../embodiment/arm/tianji_diff_ik.yaml
+```
+
+Use the same reference from another Tianji experiment. The model, checkpoint identity and
+RTC sampler stay the same. IK selection is an embodiment setting. The config loader expands
+the profile, and the checkpoint binder writes these tuning options:
+
+```yaml
+policy:
+  adapter:
+    ik_backend: diff
+    ik_validation_dt_s: 0.004
+    execute_diff_ik_substeps: true
+    diff_ik:
+      w_pos: 1.0
+      w_rot: 1.0
+      lam: 0.001
+      limit_margin_deg: null
+      j67_margin_deg: null
+      mu_nullspace: 1000.0
+      nullspace_activation_deg: 25.0
+      nullspace_weights: null
+      max_lag_mm: 5.0
+      max_lag_deg: null
+      lag_policy: report
+```
+
+The serialized adapter config contains solver tuning only. At runtime the adapter
+receives `executor.motion_limits` directly and gives the differential solver the
+resolved `motion_limits.arm.max_velocity`. This keeps one copy of the arm speed
+limit; the checkpoint binder and history strategy no longer copy or compare it.
+A finite executor `max_step_dt_s` is still required by the Tianji control profile,
+but it remains an executor command-budget setting rather than a solver field.
+
+The QP uses independent per-joint velocity constraints regardless of the shared
+executor's `per_joint`/`isotropic` mode; this matches the reference differential
+solver. Executor shaping and the command guard still apply afterwards.
+They may further alter the predicted joint trajectory.
+
+Null joint-margin settings inherit this arm's configured kinematic margin
+(5 degrees by default); the diff solver cannot lower that margin. The right
+arm's J6 override remains ±58 degrees before the margin. The J6/J7 interference
+constraint is mandatory and is not configurable. Positive `j67_margin_deg` can
+override the QP buffer.
+Optional `nullspace_weights` must contain seven finite nonnegative weights;
+`nullspace_activation_deg: null` selects the original global quadratic cost.
+Weights, regularization, activation, lag and margin settings are strictly validated.
+
+## Interface and ownership
+
+Tianji (`kinematics/tianji_diff.py`) and Flexiv (`kinematics/flexiv_diff.py`)
+keep their offline differential algorithms in parallel modules. Both use `reset()`, `solve(target, previous, dt_s, ...)` and result
+fields `ok`, `reason`, and `joints`. Their additional inputs/results remain
+explicit: Flexiv requires live measured coordinates and admissible command bounds;
+Tianji retains its QP, flange-lag and interference diagnostics. Execution-time
+contracts live in `kinematics/base.py`, and arm/tool composition in `composed.py`.
+This naming alignment does not make the solvers interchangeable: Tianji still
+solves while decoding chunks, while Flexiv runs its bounded least-squares step
+in execution. Solver mathematics, units, acceptance criteria and reset timing
+are unchanged.
+
+## Algorithm and failure behavior
+
+Each step solves the original velocity QP:
+
+```text
+minimize  ||J qdot - desired_twist||²_W + lam ||qdot||²
+          + mu * dt * gradient(joint_limit_cost) · qdot
+subject to joint-velocity and margin-adjusted position boxes,
+           the linearized J6/J7 interference inequality.
+```
+
+External poses/joints use metres/radians. Internally the QP retains mm/degrees
+to preserve the reference weighting and regularization. Its spatial orientation
+error is a rotation vector, not an Euler-coordinate delta. The flange Jacobian
+uses modified DH's post-link joint axes and includes the static flange offset.
+Targets are transformed from TCP to flange using the same mounted tool as FK.
+
+The solver uses the duration supplied by its caller and clips numerical OSQP
+overshoot to the velocity box. It rejects empty boxes before `OSQP.update` so OSQP cannot silently
+reuse a stale problem. Unsolved statuses and nonfinite solutions fail; solved
+steps are checked again for position margin and J6/J7 interference. Fixed sparse
+patterns and within-chunk primal warm starts preserve the upstream QP procedure.
+
+Differential IK is a rate controller: an unreachable target can produce a valid
+small joint step with a large residual. The mandatory positive `max_lag_mm`
+therefore defaults to CalibWrist's 5 mm guard. This residual is measured at the
+**flange**, after the step; it is not a live TCP tracking monitor. Optional
+`max_lag_deg` uses the reference maximum wrapped XYZ Euler-coordinate residual,
+not a geodesic rotation angle. It defaults to null, as in CalibWrist.
+`lag_policy` decides what a residual over these thresholds means. `abort` (the
+library default) turns it into a `tracking_lag` failure. `report`, selected by
+the pass-ball experiment and the reusable Tianji override, keeps the bounded
+step and only counts it; the adapter records each arm's worst residual
+and exceedance count in the chunk metadata as `diff_ik_lag`. Failed or empty QPs,
+nonfinite solutions, joint margins and J6/J7 interference reject under both
+policies, and any such failure rejects the entire predicted chunk.
+
+Each arm resets both OSQP primal and dual state at the beginning of each
+speculative chunk. The prior measured state seeds the new solve, so rejected
+plans or a prior engagement cannot carry QP state into a new chunk. The original
+CalibWrist reset only zeroed its previous velocity; this intentional difference
+makes the new chunk independent of that hidden solver history.
+
+## Timing and validation
+
+IK runs while **decoding a predicted chunk**, with SE(3) segments divided into
+at-most-4ms steps by default. The optional
+`ik_validation_dt_s` adapter override changes that internal subdivision. Each source knot uses
+the fixed policy action interval, and each QP substep gets its actual subdivision duration.
+The model-facing chunk always retains its original action horizon and interval. With
+`execute_diff_ik_substeps: false` (the default), only final joint knots drive the runtime,
+preserving the previous behavior. When the option is true, the adapter also passes the
+already-computed joint substeps to the runtime-only trajectory. The timeline trims and
+samples that dense trajectory for execution while Viewer and RTC continue to consume the
+original source knots. CalibWrist samples TCP at the
+control rate, solves each sample seeded from the preceding command, and retains
+all those dense joint commands; it can precompute an entire chunk, and its async
+path has a separate sender thread. The difference is which samples are retained
+and how sending is scheduled, not a requirement to solve IK live on every tick.
+Residual checks on predicted substeps do not establish executed Cartesian path
+equivalence.
+
+Check numerical parity against the matching Tianji controller revision and
+exercise UMI-DP decoding with the differential IK backend offline.
+
+Keep measured solver timings, parity receipts, dependency versions and selected
+checkpoint results in private records. Report offline numerical checks separately
+from actual model inference and physical closed-loop evidence.

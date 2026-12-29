@@ -51,7 +51,7 @@ CUDA_VISIBLE_DEVICES=0 python -m manimux engine --config model.yaml --local mani
 ```
 
 Use the [Fast-RUA recipe](fast_rua/README.md) for vLLM tool calling.
-For [Ora](../../../skills/manimux-inference/references/deployment/ora-yam.md),
+For [Ora](../../policies/ora/README.md),
 use `provider: ora` and its separate streaming environments.
 
 ## Native Python API

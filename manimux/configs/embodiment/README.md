@@ -18,8 +18,8 @@ embodiment/
 | Tianji Marvin + TacCap | [`robot/tianji_taccap_example.yaml`](robot/tianji_taccap_example.yaml), [`…_pack_plate.yaml`](robot/tianji_taccap_example.yaml) | [`robot/tianji_control.yaml`](robot/tianji_control.yaml) | [`taccap_2_views`](sensor/cameras/taccap_2_views.yaml) | `example-tianji-pi05` |
 | Franka FR3 (+ Robotiq) | [`robot/franka_fr3.yaml`](robot/franka_fr3.yaml), [`robot/franka_fr3_robotiq.yaml`](robot/franka_fr3_robotiq.yaml) | — | — | `example-franka` |
 | RealMan RM65-6FB | [`robot/realman_rm65.yaml`](robot/realman_rm65.yaml) | — | — | [Point-to-point arm example](../../../guideline.html#realman-rm65-example) |
-| Dual PiPER | [`robot/piper_dual.yaml`](robot/piper_dual.yaml) | — | — | [CAN arms](../../../skills/manimux-station-setup/references/can-arms.md) |
-| Dual ARX X5 | [`robot/arx_x5_dual.yaml`](robot/arx_x5_dual.yaml) | — | — | [CAN arms](../../../skills/manimux-station-setup/references/can-arms.md) |
+| Dual PiPER | [`robot/piper_dual.yaml`](robot/piper_dual.yaml) | — | — | [CAN arms](../../embodiments/robot/can_arms/README.md#arx-x5-and-piper-sdk-adapters) |
+| Dual ARX X5 | [`robot/arx_x5_dual.yaml`](robot/arx_x5_dual.yaml) | — | — | [CAN arms](../../embodiments/robot/can_arms/README.md#arx-x5-and-piper-sdk-adapters) |
 | ALOHA-AgileX (offline) | [`robot/aloha_agilex.yaml`](robot/aloha_agilex.yaml) | — | — | RoboGUI `--robot aloha` |
 
 An experiment selects the assembly with `robot.config` and, where present, the control
@@ -36,5 +36,5 @@ Home targets and tool loads belong in a private assembly or pose library. The pu
 assembly before robot connection.
 
 Component code, SDK notes and calibration live with each implementation under
-[`manimux/embodiments/`](../../embodiments/); station bindings are described in the
+[`manimux/embodiments/`](../../embodiments); station bindings are described in the
 [station setup skill](../../../skills/manimux-station-setup/SKILL.md).

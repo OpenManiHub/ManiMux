@@ -24,7 +24,7 @@ A separately authorized GUI/model/camera service launch may proceed only after
 verifying it will not connect or actuate the robot. Preserve existing service and
 hardware ownership; do not stop, restart or release an active robot to test a change.
 
-All models/backends must follow the [shared integration contract](../manimux-development/references/policies.md#mandatory-shared-contract-for-every-model-and-backend).
+All models/backends must follow the [shared integration contract](../../manimux/policies/README.md#mandatory-shared-contract-for-every-model-and-backend).
 Reuse resolved embodiment/tool geometry and station calibration before asking for
 missing physical facts. Do not introduce a backend-specific `native` action path
 for convenience. Only a demonstrated inability to conform justifies requesting an
@@ -60,8 +60,8 @@ Outputs default to `recordings/product-demo/`, which stays ignored by Git.
 Set `MANIMUX_VIDEO_OUTPUT` to a new version directory and optionally
 `MANIMUX_VIDEO_PYTHON` to an interpreter with Pillow, NumPy, and OpenCV.
 FFmpeg/libx264 and a systemd user manager are required. Read
-[the storyboard](references/storyboard.md) before changing timing or claims, and
-[the resource guide](references/resources.md) before rendering or capturing.
+[the storyboard](README.md#accepted-product-film) before changing timing or claims, and
+[the resource guide](README.md#resource-limits-and-recording-pitfalls) before rendering or capturing.
 
 ## Editorial workflow
 

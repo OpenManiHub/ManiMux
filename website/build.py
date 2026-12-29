@@ -10,7 +10,7 @@ import shutil
 ROOT = Path(__file__).resolve().parent
 REPO = ROOT.parent
 DEST = ROOT / 'dist'
-GITHUB = 'https://github.com/SII-LiuLab/manimux/blob/main/'
+GITHUB = 'https://github.com/OpenManiHub/ManiMux/blob/main/'
 
 
 class PageLinks(HTMLParser):

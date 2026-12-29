@@ -8,18 +8,18 @@ description: Bind a supported robot, cameras, device SDKs and model paths to a l
 Never start hardware services, connect controllers or cause motion without explicit permission.
 Driver construction can touch hardware even with `execute: false`.
 
-1. Prepare the [core environment](references/environments.md#before-handoff).
+1. Prepare the [core environment](../../manimux/deployment/README.md#before-handoff).
    Check the selected station (`--local`, then the recipe's `local`, then
    `manimux/configs/local/station.yaml`). Look for other private stations,
    deployments, teleoperation configs and model metadata in the project's local folders
    and operator-provided paths. Check ignored files too. Keep candidates separate.
-   Consult the matching assembly, driver and [station template](references/station.md)
+   Consult the matching assembly, driver and [station template](../../manimux/configs/local/README.md#connect-your-local-robot)
    only after identifying a target. If nothing identifies it, ask before
    installing a robot SDK or selecting any demo recipe.
    Identify how each arm is controlled (CAN, dedicated or shared controller IP,
    serial or SDK). Check local interface and USB inventories without opening
    devices, probing hosts or changing networking. Template values are examples.
-2. Match arms to controller records and aliases. [Identify camera views](references/station.md#identify-camera-views)
+2. Match arms to controller records and aliases. [Identify camera views](../../manimux/configs/local/README.md#identify-camera-views)
    yourself, then trace each view through its stream to `policy.adapter.camera_map`.
    Distinguish saved records from live observations. In parallel, [locate the model](../manimux-inference/SKILL.md#locate-local-weights)
    even if an old path is missing. Follow the [first conversation](../../AGENTS.md#first-conversation)
@@ -30,7 +30,7 @@ Driver construction can touch hardware even with `execute: false`.
    After the operator confirms the assignments, write the private station file
    (default `station.yaml`), preserving unrelated entries and relative path
    meanings. Never overwrite an unrelated station. Follow the
-   [environment checks](references/environments.md#before-handoff) for the
+   [environment checks](../../manimux/deployment/README.md#before-handoff) for the
    selected robot, cameras, model and recorder. Leave action semantics,
    control timing and execution flags in the experiment.
 4. Inspect the affected experiment with `--local` against the draft when
@@ -38,4 +38,4 @@ Driver construction can touch hardware even with `execute: false`.
    changed bindings, unresolved inputs and any limits of offline checks.
    For a demo or study, continue to the [manual handoff](../manimux-deploy/SKILL.md#prepare-a-manual-launch).
 
-[Robot SDKs](references/robot-sdks.md) · [CAN and grippers](references/can-arms.md) · [Offline replay](references/replay.md)
+[Robot SDKs](../../manimux/embodiments/robot/can_arms/README.md#arx-x5-and-piper-sdk-installation) · [CAN and grippers](../../manimux/embodiments/robot/can_arms/README.md#arx-x5-and-piper-sdk-adapters) · [Offline replay](../../manimux/robogui/README.md#offline-action-replay)

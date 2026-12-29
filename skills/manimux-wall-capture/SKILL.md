@@ -103,7 +103,7 @@ invent a model/algorithm combination just for this capture.
 separate 10–30 second clip showing actual human review → score → save. Only record
 an evaluation save if this local version supports it and the operator supplies an
 honest score. Do not fabricate a success or alter experiment records for the video.
-See [shot framing and acceptance](references/shots.md).
+See [shot framing and acceptance](README.md#shot-contract-for-the-editor).
 
 ## Discover the local station first
 
@@ -131,7 +131,7 @@ See [shot framing and acceptance](references/shots.md).
 
 ## Capture without disturbing execution
 
-Read [capture methods and resource limits](references/capture.md). Prefer an
+Read [capture methods and resource limits](README.md#portable-capture-paths). Prefer an
 existing native window recorder, OBS/PipeWire on Wayland, or the included X11 helper
 when applicable. Do not install a new browser, change GPU settings, kill existing
 services, or start an unbounded screen recorder as an assumed prerequisite.
@@ -167,7 +167,7 @@ source to the named clip path instead of re-encoding. Normalize only if necessar
 its `.source.json` sidecar records source SHA-256 and original media properties.
 Transcoding cannot repair dropped capture frames. Inspect actual motion playback.
 
-Fill [manifest fields](references/manifest.md), using evidence from the active run.
+Fill [manifest fields](README.md#submission-manifest), using evidence from the active run.
 For primary takes, set `trajectory_source` to `model_inference`, identify
 `trajectory_display`, and supply a known public policy/checkpoint identity.
 Explain in `execution_evidence` how actual inference and robot execution were

@@ -87,5 +87,5 @@ For counted, scored trials of all three methods, pass
 - Another checkpoint: write a recipe next to the published ones in
   `policy/pi05/tianji/pack_plate/` and add its artifact to XPolicyLab's pack-plate contract,
   or serve a different model family (see the
-  [deployment runbooks](../../../../skills/manimux-inference/references/deployment/)).
+  [deployment runbooks](../../policy/README.md#deployment-guides)).
 - Keep your own variants and lists private; only `example-*` studies are published.

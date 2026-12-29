@@ -43,7 +43,7 @@ a derived inventory and belongs only to explicit index maintenance.
   by summing each entry's layout count × repeats.
 - Compare the resolved plan before attributing a difference to one algorithm.
   Check control frequency, nominal running time, action spacing, executor and
-  execution mode. Verify checkpoint, prompt, pose, [reference layouts](references/reference-images.md)
+  execution mode. Verify checkpoint, prompt, pose, [reference layouts](../../manimux/robogui/experiment/README.md)
   and scoring from the underlying recipes. Flag unintended differences before
   changing them. If `require_reference` is true, check the saved Top image for
   each task and layout. Explain how to capture missing references before
@@ -60,5 +60,5 @@ Use recorded configuration and rubric snapshots. Separate finalized, invalid,
 unscored and missing trials. Preserve all raw data. For an explicit retest request,
 use RoboGUI's reversible archive and retain the audit record.
 
-[Evidence](references/evidence-and-reporting.md) · [Records](references/records.md) ·
-[Trajectory reports](references/evaluation-reports.md) · [Human motion and seams](references/human-and-seam.md)
+[Evidence](../../manimux/configs/tasks/README.md#evidence-progress-and-report-updates) · [Records](../../manimux/recording/README.md#experiment-records-and-optional-evaluation) ·
+[Trajectory reports](../../manimux/evaluation/README.md#per-task-html-evaluation-reports) · [Human motion and seams](../../manimux/evaluation/README.md#human-scores-and-chunk-seam-metrics)
