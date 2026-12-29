@@ -7,8 +7,8 @@ dependencies, package names and licenses remain owned by those projects.
 | --- | --- |
 | `XPolicyLab/` | Model serving clients in `manimux/policies/xpolicylab/` |
 | `StarVLA/` | Model serving clients in `manimux/policies/starvla/` |
-| `Ora/` | [SGLang and TensorRT-LLM model hosts for YAM](../skills/manimux-inference/references/deployment/ora-yam.md) |
-| `Fast-RUA/` | [Native Fast-RUA Harness for dual YAM](../skills/manimux-inference/references/deployment/fast-rua-yam.md) |
+| `Ora/` | [SGLang and TensorRT-LLM model hosts for YAM](../manimux/policies/ora/README.md) |
+| `Fast-RUA/` | [Native Fast-RUA Harness for dual YAM](../manimux/agents/fast_rua/README.md) |
 | `RPent/` | Harness tools and lifecycle bridge in `manimux/agents/rpent/` |
 
 Initialize only the projects needed for your deployment, using their full path,
@@ -22,6 +22,6 @@ Reinstall editable packages from the new paths and update private launcher/confi
 paths; existing virtual environments can retain absolute paths to the old checkout.
 Saved experiment records and historical source paths must remain unchanged.
 
-See the [development guide](../skills/manimux-development/references/agent-guide.md#harness-frameworks)
+See the [development guide](../skills/manimux-development/README.md#harness-frameworks)
 for ownership boundaries. Do not reorganize an upstream project's internals solely
 to match another framework's implementation.

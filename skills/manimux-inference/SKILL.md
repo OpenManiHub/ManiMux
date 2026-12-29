@@ -25,9 +25,9 @@ an exact path. Skip local weight discovery for a hosted endpoint.
 ## Determine support
 
 - Identify the requested checkpoint, execution mode and embodiment. Consult the
-  matching [runbook](references/deployment/) and [sampling matrix](references/inference-matrix.md).
+  matching [runbook](../../manimux/configs/policy/README.md#deployment-guides) and [sampling matrix](../../manimux/configs/inference/README.md#model-sampling-matrix).
   For an existing recipe, inspect its resolved settings. A policy used directly
-  and the same policy called by [RPent](../manimux-development/references/rpent.md)
+  and the same policy called by [RPent](../../manimux/agents/rpent/README.md)
   can support different strategies.
 - Separate documented support from a live backend's `HELLO.capabilities.sampling_modes`
   where applicable. If no live evidence is available, say so. Never silently
@@ -61,9 +61,9 @@ start with a supported Serial baseline. For continuous execution, consider Async
 RTC with a verified guidance hook, or Train-Time RTC with matching prefix training.
 Check adaptive horizons separately. Explain the tradeoff relevant to this task.
 
-Use [scheduling semantics](references/inference.md) when changing timing. Async
+Use [scheduling semantics](../../manimux/runtime/README.md#inference-implementation-contract) when changing timing. Async
 `progress` and `refill` interpret `chunk_policy_steps` differently. Generate supported
-comparisons with [`manimux matrix`](references/inference-matrix.md#selecting-configurations)
+comparisons with [`manimux matrix`](../../manimux/configs/inference/README.md#selecting-configurations)
 from a verified base. Inspect the resulting recipe or list and flag unintended changes.
 
 For warmup, keep the selected sampler, adapter, IK, executor and timing. Distinguish

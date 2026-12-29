@@ -24,7 +24,7 @@ when installing i2rt. It applies only to the build environment. Adjust `CC` and
 `CXX` if your compiler names differ.
 
 For an existing environment with working OpenCV, omit `video` and
-[verify MP4 recording](../../../../skills/manimux-station-setup/references/environments.md#before-handoff).
+[verify MP4 recording](../../../deployment/README.md#before-handoff).
 The SDK baseline is i2rt 1.1.2 at the revision above. The SDK manages CAN, motor loops, gravity compensation and
 gripper normalization. This version has a 50 N linear-gripper force limit and no `gripper_force_limit` constructor argument.
 Hardware processes do not need learned models; model services use their own XPolicyLab environments.

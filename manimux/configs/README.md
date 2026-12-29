@@ -142,6 +142,18 @@ recordings remain private.
 `.local/credentials/<name>.env`, fill in the private copy, and source that copy.
 Never put a real key in the example file.
 
+## Check a resolved experiment
+
+Use `manimux inspect` to follow [the YAM RTC example](experiments/example-yam-pi05/put_bottles/rtc.yaml)
+through the same configuration loader as the runtime. Check the resolved camera
+names against `policy.adapter.camera_map` and verify that `policy` and
+`policy_server` agree on the action layout, checkpoint and sampler capabilities.
+
+Check model action spacing (`policy.action_dt_s`), control frequency
+(`robot.control_hz`), camera rate and recording rate separately. A prediction's
+horizon, decoded prefix and executed length may all differ. Inspecting configuration
+does not validate the SDK, checkpoint or physical hardware.
+
 ## Further reading
 
 - [Configuration, config lists and storage](../../guideline.html#experiment-lists): complete setup and composition examples.
