@@ -23,9 +23,9 @@ HTML IDs, guide anchors, and repository references, and removes stale build outp
 `.github/workflows/docs.yml` builds and deploys GitHub Pages on relevant pushes to
 `main`, or on manual dispatch. The public routes are:
 
-- Homepage: https://sii-liulab.github.io/manimux/
-- Interactive tutorial: https://sii-liulab.github.io/manimux/tutorial.html
-- Guide: https://sii-liulab.github.io/manimux/guideline.html
+- Homepage: https://openmanihub.github.io/ManiMux/
+- Interactive tutorial: https://openmanihub.github.io/ManiMux/tutorial.html
+- Guide: https://openmanihub.github.io/ManiMux/guideline.html
 
 The repository-root `guideline.html` remains the canonical documentation source.
 Do not maintain a second copy inside `website/`. The build copies the guide and its
@@ -40,8 +40,8 @@ are needed to build it.
 ## RoboGUI tutorial
 
 Open `/tutorial.html` to choose a mode. The README links to
-[`?mode=demo`](https://sii-liulab.github.io/manimux/tutorial.html?mode=demo) for **Prepare Run** and
-[`?mode=experiment`](https://sii-liulab.github.io/manimux/tutorial.html?mode=experiment) for **Prepare Experiment**.
+[`?mode=demo`](https://openmanihub.github.io/ManiMux/tutorial.html?mode=demo) for **Prepare Run** and
+[`?mode=experiment`](https://openmanihub.github.io/ManiMux/tutorial.html?mode=experiment) for **Prepare Experiment**.
 Both stop at **Activate Warmup**. **Back to setup** restores the mode picker.
 Missing and unrecognized modes open the picker directly.
 

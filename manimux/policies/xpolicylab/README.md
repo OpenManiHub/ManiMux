@@ -142,7 +142,7 @@ ManiMux runtime does not import model dependencies such as torch/JAX.
 users need not clone them separately into arbitrary system directories.
 
 ```bash
-git clone --recursive https://github.com/SII-LiuLab/manimux.git
+git clone --recursive https://github.com/OpenManiHub/ManiMux.git manimux
 cd manimux
 git submodule status
 ```

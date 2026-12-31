@@ -1,6 +1,6 @@
 # Hardware-free study: synthetic robot and policy
 
-[Back to ManiMux](../../../../README.md#quick-start) · [Deployment guide](https://sii-liulab.github.io/manimux/guideline.html#configuration)
+[Back to ManiMux](../../../../README.md#quick-start) · [Deployment guide](https://openmanihub.github.io/ManiMux/guideline.html#configuration)
 
 Run the whole operator loop on any machine: RoboGUI, Prepare → Start → Finish, scoring,
 counted trials, recordings and replay. The robot is a synthetic stand-in that echoes
