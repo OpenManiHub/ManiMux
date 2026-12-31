@@ -1,6 +1,6 @@
 # Dream-1 hosted inference on YAM
 
-[Back to ManiMux](../../../../README.md#quick-start) · [Deployment guide](https://sii-liulab.github.io/manimux/guideline.html#configuration)
+[Back to ManiMux](../../../../README.md#quick-start) · [Deployment guide](https://openmanihub.github.io/ManiMux/guideline.html#configuration)
 
 Run Dream-1 beta on a configured dual-arm YAM station with three cameras. No local
 model server, checkpoint download or inference GPU is required. This example study has

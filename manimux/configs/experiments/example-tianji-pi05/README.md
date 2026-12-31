@@ -1,6 +1,6 @@
 # Pi05 through XPolicyLab on Tianji Marvin + TacCap
 
-[Back to ManiMux](../../../../README.md#quick-start) · [Deployment guide](https://sii-liulab.github.io/manimux/guideline.html#configuration)
+[Back to ManiMux](../../../../README.md#quick-start) · [Deployment guide](https://openmanihub.github.io/ManiMux/guideline.html#configuration)
 
 Run the Pi05 pack-plate checkpoint (wrist cameras only, end-effector poses) on a dual-arm
 Tianji Marvin with two TacCap grippers. The model is served locally by

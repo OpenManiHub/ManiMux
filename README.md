@@ -1,14 +1,14 @@
 <div align="center">
 
 <p>
-  <a href="https://sii-liulab.github.io/manimux/tutorial.html">
+  <a href="https://openmanihub.github.io/ManiMux/tutorial.html">
     <img src="assets/manimux-teaser.png" alt="ManiMux — open the interactive RoboGUI tutorial" width="100%">
   </a>
 </p>
 
 <p>
-  <a href="https://sii-liulab.github.io/manimux/"><strong>Website</strong></a> ·
-  <a href="https://sii-liulab.github.io/manimux/guideline.html"><strong>Guidebook</strong></a> ·
+  <a href="https://openmanihub.github.io/ManiMux/"><strong>Website</strong></a> ·
+  <a href="https://openmanihub.github.io/ManiMux/guideline.html"><strong>Guidebook</strong></a> ·
   <a href="README.zh-CN.md"><strong>简体中文</strong></a>
 </p>
 
@@ -18,7 +18,7 @@
   <a href="#feature-matrix"><img src="https://img.shields.io/badge/Serving-XPolicyLab%20%7C%20vLLM%20%7C%20SGLang%20%7C%20TRT--LLM-10B981?style=flat&labelColor=334155" alt="Serving: XPolicyLab | vLLM | SGLang | TRT-LLM"></a>
   <a href="#feature-matrix"><img src="https://img.shields.io/badge/Embodiments-10%2B-F97316?style=flat&labelColor=334155" alt="Embodiments: 10+"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-06B6D4?style=flat&labelColor=334155" alt="License: MIT"></a>
-  <a href="https://github.com/SII-LiuLab/manimux/stargazers"><img src="https://img.shields.io/github/stars/SII-LiuLab/manimux?style=flat&label=Stars&color=F59E0B&labelColor=334155&logo=github&logoColor=white" alt="GitHub stars"></a>
+  <a href="https://github.com/OpenManiHub/ManiMux/stargazers"><img src="https://img.shields.io/github/stars/OpenManiHub/ManiMux?style=flat&label=Stars&color=F59E0B&labelColor=334155&logo=github&logoColor=white" alt="GitHub stars"></a>
 </p>
 
 </div>
@@ -32,20 +32,20 @@
 > [!IMPORTANT]
 > Copy a prompt into Coding Agents. You start the services and operate the robot.
 >
-> **[Demo Run](https://sii-liulab.github.io/manimux/tutorial.html?mode=demo)** · No scoring
+> **[Demo Run](https://openmanihub.github.io/ManiMux/tutorial.html?mode=demo)** · No scoring
 >
 > ```text
-> Use my local copy of https://github.com/SII-LiuLab/manimux or clone it.
+> Use my local copy of https://github.com/OpenManiHub/ManiMux or clone it.
 > Prepare an unscored demo on my robot. Set up and check my environments, station and model.
 > Find the arm and camera mappings. Confirm them and the inference settings with me.
 > Check offline, then give me four standalone commands for Camera, Model, RoboGUI
 > and Runtime. Don't start any services. Walk me through Prepare Run.
 > ```
 >
-> **[Experiment](https://sii-liulab.github.io/manimux/tutorial.html?mode=experiment)** · Score each trial
+> **[Experiment](https://openmanihub.github.io/ManiMux/tutorial.html?mode=experiment)** · Score each trial
 >
 > ```text
-> Use my local copy of https://github.com/SII-LiuLab/manimux or clone it.
+> Use my local copy of https://github.com/OpenManiHub/ManiMux or clone it.
 > Prepare a scored experiment on my robot. Set up and check my environments, station and model.
 > Reuse my configs. Confirm missing setup, tasks, methods, layouts, repeats and scoring.
 > Build and check the list offline. Show trial counts by task and in total.
@@ -58,15 +58,15 @@
 >
 > https://github.com/user-attachments/assets/260068ef-170c-4986-9042-08769c8e5cea
 >
-> Want to try it yourself? [Click here](https://sii-liulab.github.io/manimux/tutorial.html)
+> Want to try it yourself? [Click here](https://openmanihub.github.io/ManiMux/tutorial.html)
 
 <a id="news"></a>
 
 ## 📰 News
 
-- **2026-12** — [**Ora**](manimux/policies/ora/README.md) (**SGLang** / **TRT-LLM** host), [**Fast-RUA**](manimux/agents/fast_rua/README.md) (**vLLM** local planner), [**WALL-OSS API**](manimux/policies/wall/README.md), [**RealMan RM65-6FB**](manimux/embodiments/arm/realman/README.md), adaptive Async/TrainRTC horizons, and **Flash UMI (`ReClock`)** ([Retimed RTC](https://sii-liulab.github.io/manimux/guideline.html#retimed-rtc) + [Sigmoid handoff](https://sii-liulab.github.io/manimux/guideline.html#sigmoid-handoff) + [joint position lead](https://sii-liulab.github.io/manimux/guideline.html#position-lead)).
-- **2026-11** — [**MolmoAct2**](manimux/configs/policy/molmoact2/README.md) (CUDA Graph), [**InternW0-Delta**](manimux/configs/policy/internw0/README.md), `VLASH`, dual-arm [**Flexiv Rizon 4s + OmniGripper**](manimux/configs/policy/pi05/flexiv/README.md), [**SmolVLA**](manimux/policies/lerobot/README.md), and [**LeRobotDataset v3** export](https://sii-liulab.github.io/manimux/guideline.html#lerobot-export).
-- **2026-10** — [**ChunkTrust AHS**](https://sii-liulab.github.io/manimux/guideline.html#chunktrust), [**Poke-Aurora**](https://sii-liulab.github.io/manimux/guideline.html#poke-api) & [**Dream-1**](manimux/configs/experiments/example-yam-dream1/README.md) Cloud APIs, [**Franka FR3 + Robotiq**](https://sii-liulab.github.io/manimux/guideline.html#franka-deployment), and [**RPent**](https://sii-liulab.github.io/manimux/guideline.html#agent-integrations) physical agents (local **vLLM** / **Fast-RUA**, Codex, Claude Code).
+- **2026-12** — [**Ora**](manimux/policies/ora/README.md) (**SGLang** / **TRT-LLM** host), [**Fast-RUA**](manimux/agents/fast_rua/README.md) (**vLLM** local planner), [**WALL-OSS API**](manimux/policies/wall/README.md), [**RealMan RM65-6FB**](manimux/embodiments/arm/realman/README.md), adaptive Async/TrainRTC horizons, and **Flash UMI (`ReClock`)** ([Retimed RTC](https://openmanihub.github.io/ManiMux/guideline.html#retimed-rtc) + [Sigmoid handoff](https://openmanihub.github.io/ManiMux/guideline.html#sigmoid-handoff) + [joint position lead](https://openmanihub.github.io/ManiMux/guideline.html#position-lead)).
+- **2026-11** — [**MolmoAct2**](manimux/configs/policy/molmoact2/README.md) (CUDA Graph), [**InternW0-Delta**](manimux/configs/policy/internw0/README.md), `VLASH`, dual-arm [**Flexiv Rizon 4s + OmniGripper**](manimux/configs/policy/pi05/flexiv/README.md), [**SmolVLA**](manimux/policies/lerobot/README.md), and [**LeRobotDataset v3** export](https://openmanihub.github.io/ManiMux/guideline.html#lerobot-export).
+- **2026-10** — [**ChunkTrust AHS**](https://openmanihub.github.io/ManiMux/guideline.html#chunktrust), [**Poke-Aurora**](https://openmanihub.github.io/ManiMux/guideline.html#poke-api) & [**Dream-1**](manimux/configs/experiments/example-yam-dream1/README.md) Cloud APIs, [**Franka FR3 + Robotiq**](https://openmanihub.github.io/ManiMux/guideline.html#franka-deployment), and [**RPent**](https://openmanihub.github.io/ManiMux/guideline.html#agent-integrations) physical agents (local **vLLM** / **Fast-RUA**, Codex, Claude Code).
 
 ---
 
@@ -89,7 +89,7 @@
 Install [uv](https://docs.astral.sh/uv/) and Python 3.11 or 3.12. In the first terminal, run
 
 ```bash
-git clone https://github.com/SII-LiuLab/manimux.git
+git clone https://github.com/OpenManiHub/ManiMux.git manimux
 cd manimux
 uv sync --locked --no-dev
 uv run --locked --no-dev manimux-robogui --robot yam --host 127.0.0.1 --port 8086
@@ -114,7 +114,7 @@ Open [RoboGUI](http://127.0.0.1:8086/). Camera panes stay on **Waiting** because
 
 ## 🧩 Ecosystem
 
-<sub>Hover over any item for details · Full catalog &amp; compatibility: <a href="https://sii-liulab.github.io/manimux/guideline.html#support">Support &amp; Sampling Matrix</a> · <a href="manimux/configs/policy/README.md#deployment-guides">Deployment guides</a> · <a href="manimux/policies/xpolicylab/README.md#xpolicylab-integration-guide">XPolicyLab Recipes</a> (<a href="https://github.com/Cuzyoung/XPolicyLab/blob/cb32f9f66a70acfe322e8477c8c345d11a354377/README.md">Upstream Zoo</a>) · <code>*</code> experimental hardware.</sub>
+<sub>Hover over any item for details · Full catalog &amp; compatibility: <a href="https://openmanihub.github.io/ManiMux/guideline.html#support">Support &amp; Sampling Matrix</a> · <a href="manimux/configs/policy/README.md#deployment-guides">Deployment guides</a> · <a href="manimux/policies/xpolicylab/README.md#xpolicylab-integration-guide">XPolicyLab Recipes</a> (<a href="https://github.com/Cuzyoung/XPolicyLab/blob/cb32f9f66a70acfe322e8477c8c345d11a354377/README.md">Upstream Zoo</a>) · <code>*</code> experimental hardware.</sub>
 
 <table>
   <thead>
@@ -141,7 +141,7 @@ Open [RoboGUI](http://127.0.0.1:8086/). Camera panes stay on **Waiting** because
         <strong>Cloud APIs &amp; Featured VLAs</strong><br>
         <a id="dream-1-hosted-inference"></a><a href="manimux/configs/experiments/example-yam-dream1/README.md" title="Zero-GPU 30 Hz bimanual YAM joint API">Dream-1</a>&nbsp;·
         <a href="manimux/policies/wall/README.md" title="Zero-GPU WALL-OSS-1.0 streaming MessagePack API">WALL-OSS</a>&nbsp;·
-        <a href="https://sii-liulab.github.io/manimux/guideline.html#poke-api" title="Zero-GPU OpenAI-compatible flange-pose VLA API">Poke-Aurora</a>&nbsp;·
+        <a href="https://openmanihub.github.io/ManiMux/guideline.html#poke-api" title="Zero-GPU OpenAI-compatible flange-pose VLA API">Poke-Aurora</a>&nbsp;·
         <a href="manimux/configs/policy/pi05/yam/README.md#pi05--yam-deployment" title="Pi0.5 &amp; Pi0-FAST (JAX / PyTorch)">π0.5&nbsp;/&nbsp;FAST</a>&nbsp;·
         <a href="manimux/configs/policy/molmoact2/README.md" title="MolmoAct2 with native CUDA Graph replay">MolmoAct2</a>&nbsp;·
         <a href="manimux/configs/policy/internw0/README.md" title="InternW0-Delta video+action DiT with episode memory">InternW0</a>&nbsp;·
@@ -152,13 +152,13 @@ Open [RoboGUI](http://127.0.0.1:8086/). Camera panes stay on **Waiting** because
       </td>
       <td>
         <strong>Scheduling &amp; Continuation</strong><br>
-        <a href="https://sii-liulab.github.io/manimux/guideline.html#serial" title="Execute chunk prefix before next observation">Serial</a>&nbsp;·
-        <a href="https://sii-liulab.github.io/manimux/guideline.html#async" title="Overlap inference &amp; execution (refill / progress / multi-inflight)">Async</a>&nbsp;·
-        <a href="https://sii-liulab.github.io/manimux/guideline.html#rtc" title="Real-Time Chunking guided continuation">RTC</a>&nbsp;·
-        <a href="https://sii-liulab.github.io/manimux/guideline.html#retimed-rtc" title="Flash UMI (ReClock): geometry-equalized multi-arm retiming &amp; pose-progress handoff">ReClock&nbsp;(Retimed&nbsp;RTC)</a>&nbsp;·
-        <a href="https://sii-liulab.github.io/manimux/guideline.html#train-time-rtc" title="Prefix-trained continuation with optional prefix repair">Train-Time&nbsp;RTC</a>&nbsp;·
-        <a href="https://sii-liulab.github.io/manimux/guideline.html#paint" title="Prefix-conditioned flow inversion &amp; regeneration">PAINT</a>&nbsp;·
-        <a href="https://sii-liulab.github.io/manimux/guideline.html#train-time-rtc" title="Observation-relative action conditioning">VLASH</a>
+        <a href="https://openmanihub.github.io/ManiMux/guideline.html#serial" title="Execute chunk prefix before next observation">Serial</a>&nbsp;·
+        <a href="https://openmanihub.github.io/ManiMux/guideline.html#async" title="Overlap inference &amp; execution (refill / progress / multi-inflight)">Async</a>&nbsp;·
+        <a href="https://openmanihub.github.io/ManiMux/guideline.html#rtc" title="Real-Time Chunking guided continuation">RTC</a>&nbsp;·
+        <a href="https://openmanihub.github.io/ManiMux/guideline.html#retimed-rtc" title="Flash UMI (ReClock): geometry-equalized multi-arm retiming &amp; pose-progress handoff">ReClock&nbsp;(Retimed&nbsp;RTC)</a>&nbsp;·
+        <a href="https://openmanihub.github.io/ManiMux/guideline.html#train-time-rtc" title="Prefix-trained continuation with optional prefix repair">Train-Time&nbsp;RTC</a>&nbsp;·
+        <a href="https://openmanihub.github.io/ManiMux/guideline.html#paint" title="Prefix-conditioned flow inversion &amp; regeneration">PAINT</a>&nbsp;·
+        <a href="https://openmanihub.github.io/ManiMux/guideline.html#train-time-rtc" title="Observation-relative action conditioning">VLASH</a>
       </td>
     </tr>
     <tr valign="top">
@@ -172,19 +172,19 @@ Open [RoboGUI](http://127.0.0.1:8086/). Camera panes stay on **Waiting** because
       <td>
         <strong>Serving Backends</strong><br>
         <a href="manimux/policies/xpolicylab/README.md#xpolicylab-integration-guide" title="Isolated VLA/WAM policy serving over MessagePack/WebSocket">XPolicyLab</a>&nbsp;·
-        <a href="https://sii-liulab.github.io/manimux/guideline.html#agent-integrations" title="Local OpenAI-compatible RUA planners">vLLM</a>&nbsp;·
+        <a href="https://openmanihub.github.io/ManiMux/guideline.html#agent-integrations" title="Local OpenAI-compatible RUA planners">vLLM</a>&nbsp;·
         <a href="manimux/policies/ora/README.md" title="Ora BF16/FP8/NVFP4 serving with DFlash2 speculative decoding">SGLang</a>&nbsp;·
         <a href="manimux/policies/ora/README.md" title="Low-latency Ora action serving">TRT-LLM</a>&nbsp;·
         <a href="manimux/policies/starvla/README.md" title="QwenFast (FAST) / OFT / GR00T / PI server">StarVLA</a>&nbsp;·
-        <a href="https://sii-liulab.github.io/manimux/guideline.html#smolvla-worker" title="Supervised SmolVLA worker &amp; LeRobotDataset v3 export">LeRobot</a>
+        <a href="https://openmanihub.github.io/ManiMux/guideline.html#smolvla-worker" title="Supervised SmolVLA worker &amp; LeRobotDataset v3 export">LeRobot</a>
       </td>
       <td>
         <strong>Adaptive Horizon &amp; Selection</strong><br>
-        <a href="https://sii-liulab.github.io/manimux/guideline.html#autohorizon" title="Third-step action self-attention horizon selector">AutoHorizon</a>&nbsp;·
-        <a href="https://sii-liulab.github.io/manimux/guideline.html#chunktrust" title="Denoising velocity-trace adaptive horizon">ChunkTrust&nbsp;AHS</a>&nbsp;·
-        <a href="https://sii-liulab.github.io/manimux/guideline.html#aac" title="Candidate dispersion adaptive chunking">AAC</a>&nbsp;·
-        <a href="https://sii-liulab.github.io/manimux/guideline.html#bid-backward" title="Backward-consistency candidate selection">BID</a>&nbsp;·
-        <a href="https://sii-liulab.github.io/manimux/guideline.html#act-temporal-ensemble" title="Composable temporal ensembling across overlapping chunks">ACT&nbsp;Ensemble</a>
+        <a href="https://openmanihub.github.io/ManiMux/guideline.html#autohorizon" title="Third-step action self-attention horizon selector">AutoHorizon</a>&nbsp;·
+        <a href="https://openmanihub.github.io/ManiMux/guideline.html#chunktrust" title="Denoising velocity-trace adaptive horizon">ChunkTrust&nbsp;AHS</a>&nbsp;·
+        <a href="https://openmanihub.github.io/ManiMux/guideline.html#aac" title="Candidate dispersion adaptive chunking">AAC</a>&nbsp;·
+        <a href="https://openmanihub.github.io/ManiMux/guideline.html#bid-backward" title="Backward-consistency candidate selection">BID</a>&nbsp;·
+        <a href="https://openmanihub.github.io/ManiMux/guideline.html#act-temporal-ensemble" title="Composable temporal ensembling across overlapping chunks">ACT&nbsp;Ensemble</a>
       </td>
     </tr>
     <tr valign="top">
@@ -198,13 +198,13 @@ Open [RoboGUI](http://127.0.0.1:8086/). Camera panes stay on **Waiting** because
         <strong>Omni-Action &amp; Agents</strong><br>
         <a href="manimux/policies/ora/README.md" title="9B Realtime Omni Action Model (1M context) served via SGLang / TRT-LLM">Ora</a>&nbsp;·
         <a href="manimux/agents/fast_rua/README.md" title="Real-time Robot-Use Agent served locally via vLLM">Fast-RUA</a>&nbsp;·
-        <a href="https://sii-liulab.github.io/manimux/guideline.html#agent-integrations" title="Recursive Physical Agent harness (vLLM / Codex / Claude Code)">RPent</a>
+        <a href="https://openmanihub.github.io/ManiMux/guideline.html#agent-integrations" title="Recursive Physical Agent harness (vLLM / Codex / Claude Code)">RPent</a>
       </td>
       <td>
         <strong>Handoff &amp; IK</strong><br>
-        <a href="https://sii-liulab.github.io/manimux/guideline.html#sigmoid-handoff" title="Smooth sigmoid / cosine / waypoint transitions">Sigmoid&nbsp;/&nbsp;Cosine</a>&nbsp;·
-        <a href="https://sii-liulab.github.io/manimux/guideline.html#position-lead" title="Filtered joint velocity feedforward">Position&nbsp;Lead</a>&nbsp;·
-        <a href="https://sii-liulab.github.io/manimux/guideline.html#step-ik" title="Per-tick Step IK &amp; pre-commit Chunk IK">Step&nbsp;/&nbsp;Chunk&nbsp;IK</a>
+        <a href="https://openmanihub.github.io/ManiMux/guideline.html#sigmoid-handoff" title="Smooth sigmoid / cosine / waypoint transitions">Sigmoid&nbsp;/&nbsp;Cosine</a>&nbsp;·
+        <a href="https://openmanihub.github.io/ManiMux/guideline.html#position-lead" title="Filtered joint velocity feedforward">Position&nbsp;Lead</a>&nbsp;·
+        <a href="https://openmanihub.github.io/ManiMux/guideline.html#step-ik" title="Per-tick Step IK &amp; pre-commit Chunk IK">Step&nbsp;/&nbsp;Chunk&nbsp;IK</a>
       </td>
     </tr>
   </tbody>
@@ -219,10 +219,10 @@ ManiMux decouples model/agent serving from hardware control: frameworks own infe
 
 ![ManiMux architecture](assets/architecture/manimux-architecture.gif)
 
-- **Capability checks:** Startup `HELLO` handshakes verify supported `sampling_modes` (including [Train-Time RTC prefix repair](https://sii-liulab.github.io/manimux/guideline.html#train-time-rtc) and denoising traces) before connecting hardware.
+- **Capability checks:** Startup `HELLO` handshakes verify supported `sampling_modes` (including [Train-Time RTC prefix repair](https://openmanihub.github.io/ManiMux/guideline.html#train-time-rtc) and denoising traces) before connecting hardware.
 - **Compare inference methods** with `uv run manimux matrix`. Run it with `--help` to see the available methods and options. See the [example](manimux/configs/inference/README.md#selecting-configurations).
-- **Pause & IK timing:** [AAC](https://sii-liulab.github.io/manimux/guideline.html#aac) requires `inline` decoding; AAC, AutoHorizon, ACT, and PAINT discard pending plans on Pause.
-- References: [Extension Protocols](manimux/README.md#integrate-with-manimux) · [Static Diagram](assets/architecture/manimux-architecture.png) · [Algorithm Compositions](https://sii-liulab.github.io/manimux/guideline.html#optional-algorithm-composition).
+- **Pause & IK timing:** [AAC](https://openmanihub.github.io/ManiMux/guideline.html#aac) requires `inline` decoding; AAC, AutoHorizon, ACT, and PAINT discard pending plans on Pause.
+- References: [Extension Protocols](manimux/README.md#integrate-with-manimux) · [Static Diagram](assets/architecture/manimux-architecture.png) · [Algorithm Compositions](https://openmanihub.github.io/ManiMux/guideline.html#optional-algorithm-composition).
 
 </details>
 
@@ -231,7 +231,7 @@ ManiMux decouples model/agent serving from hardware control: frameworks own infe
 
 ## 🤖 Projects Powered by ManiMux
 
-<sub>Research projects conducting real-robot experiments with ManiMux · Using ManiMux in your real-robot study? Open a <a href="https://github.com/SII-LiuLab/manimux/pulls">PR</a> or <a href="https://github.com/SII-LiuLab/manimux/issues">Issue</a> to list your work!</sub>
+<sub>Research projects conducting real-robot experiments with ManiMux · Using ManiMux in your real-robot study? Open a <a href="https://github.com/OpenManiHub/ManiMux/pulls">PR</a> or <a href="https://github.com/OpenManiHub/ManiMux/issues">Issue</a> to list your work!</sub>
 
 | Project / Paper | Venue | Affiliation | Highlight | Links |
 | --- | --- | --- | --- | --- |
@@ -250,7 +250,7 @@ ManiMux decouples model/agent serving from hardware control: frameworks own infe
 
 <p align="center">
   <img src="assets/community/wechat-developers-20261029.jpg" alt="ManiMux developer WeChat group QR code" width="220"><br>
-  <sub>If the QR code has expired, please open a <a href="https://github.com/SII-LiuLab/manimux/issues">GitHub Issue</a>.</sub>
+  <sub>If the QR code has expired, please open a <a href="https://github.com/OpenManiHub/ManiMux/issues">GitHub Issue</a>.</sub>
 </p>
 
 ```bibtex
@@ -258,7 +258,7 @@ ManiMux decouples model/agent serving from hardware control: frameworks own infe
   title        = {{ManiMux}: Everyone's Real-Robot Deployment Platform},
   year         = {2026},
   howpublished = {GitHub repository},
-  url          = {https://github.com/SII-LiuLab/manimux}
+  url          = {https://github.com/OpenManiHub/ManiMux}
 }
 ```
 

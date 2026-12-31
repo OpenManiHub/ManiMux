@@ -210,7 +210,7 @@ function chooseRobot(i) {
   $('#arm-name').textContent=label;
   $('#arm-info').textContent=info || 'An example of a different arm design. This model needs a separate adapter before it can run with ManiMux.';
   const link=$('#arm-doc');
-  link.href=driver?'https://github.com/SII-LiuLab/manimux/tree/main/manimux/embodiments/arm/'+driver:'ManiMux.pdf#page=3';
+  link.href=driver?'https://github.com/OpenManiHub/ManiMux/tree/main/manimux/embodiments/arm/'+driver:'ManiMux.pdf#page=3';
   link.textContent=driver?'View driver ↗':'See report ↗';
 }
 robots.forEach(([key,label],i)=>{

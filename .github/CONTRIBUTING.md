@@ -5,7 +5,7 @@ RoboGUI work, examples and documentation.
 
 ## Before you start
 
-- **Bugs and questions:** open an [issue](https://github.com/SII-LiuLab/manimux/issues/new/choose).
+- **Bugs and questions:** open an [issue](https://github.com/OpenManiHub/ManiMux/issues/new/choose).
   Include the command, the resolved config (`manimux inspect`) and the log.
 - **Larger changes** (a new robot, model framework or algorithm): open an issue first so the
   owning layer can be agreed on. The [development guide](../skills/manimux-development/SKILL.md)

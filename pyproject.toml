@@ -64,9 +64,9 @@ dev = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/SII-LiuLab/manimux"
-Documentation = "https://sii-liulab.github.io/manimux/guideline.html"
-Issues = "https://github.com/SII-LiuLab/manimux/issues"
+Homepage = "https://github.com/OpenManiHub/ManiMux"
+Documentation = "https://openmanihub.github.io/ManiMux/guideline.html"
+Issues = "https://github.com/OpenManiHub/ManiMux/issues"
 
 [project.scripts]
 manimux = "manimux.cli:main"
